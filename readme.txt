@@ -1,4 +1,4 @@
-=== morkva NovaPay ===
+=== morkva Payment Gateway for NovaPay ===
 Contributors: bandido, dpmine
 Tags: woocommerce, novapay
 Tested up to: 7.1
@@ -11,7 +11,7 @@ NovaPay payment gateway for WooCommerce. Supports HPOS, Block Checkout, postback
 
 == Description ==
 
-morkva NovaPay integrates the NovaPay Internet Acquiring API as a WooCommerce payment method. After clicking Pay at checkout the customer is redirected to NovaPay's hosted page, and is automatically returned to the order-received page once the transaction is finalized.
+morkva Payment Gateway for NovaPay integrates the NovaPay Internet Acquiring API as a WooCommerce payment method. After clicking Pay at checkout the customer is redirected to NovaPay's hosted page, and is automatically returned to the order-received page once the transaction is finalized.
 
 = Features =
 

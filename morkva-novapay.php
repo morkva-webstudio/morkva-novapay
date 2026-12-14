@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: morkva NovaPay
+ * Plugin Name: morkva Payment Gateway for NovaPay
  * Description: NovaPay payment gateway for WooCommerce.
  * Version: 0.2.3
  * Author: morkva

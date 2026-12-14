@@ -165,7 +165,7 @@ msgstr ""
 
 #. Name of the plugin
 #: includes/admin/class-mrkv-np-order-meta-box.php:39
-msgid "morkva NovaPay"
+msgid "morkva Payment Gateway for NovaPay"
 msgstr ""
 
 #: includes/admin/class-mrkv-np-order-meta-box.php:73
