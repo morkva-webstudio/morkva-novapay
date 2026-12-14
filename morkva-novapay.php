@@ -2,7 +2,7 @@
 /**
  * Plugin Name: morkva Payment Gateway for NovaPay
  * Description: NovaPay payment gateway for WooCommerce.
- * Version: 0.3.0
+ * Version: 0.2.4
  * Author: morkva
  * Author URI: https://morkva.co.ua
  * Text Domain: morkva-novapay
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'MRKV_NOVAPAY_FILE', __FILE__ );
-define( 'MRKV_NOVAPAY_VERSION', '0.3.0' );
+define( 'MRKV_NOVAPAY_VERSION', '0.2.4' );
 
 add_action( 'before_woocommerce_init', function () {
 	if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
