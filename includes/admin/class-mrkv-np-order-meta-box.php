@@ -36,7 +36,7 @@ class Mrkv_NP_Order_Meta_Box {
 
 		add_meta_box(
 			'mrkv_novapay_order_meta',
-			__( 'morkva NovaPay', 'morkva-novapay' ),
+			__( 'morkva Payment Gateway for NovaPay', 'morkva-novapay' ),
 			[ __CLASS__, 'render' ],
 			$screen_id,
 			'side',

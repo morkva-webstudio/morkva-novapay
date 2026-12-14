@@ -1,9 +1,9 @@
-=== morkva NovaPay ===
+=== morkva Payment Gateway for NovaPay ===
 Contributors: bandido, dpmine
 Tags: woocommerce, novapay
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.3
+Stable tag: 0.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -11,7 +11,7 @@ NovaPay payment gateway for WooCommerce. Supports HPOS, Block Checkout, postback
 
 == Description ==
 
-morkva NovaPay integrates the NovaPay Internet Acquiring API as a WooCommerce payment method. After clicking Pay at checkout the customer is redirected to NovaPay's hosted page, and is automatically returned to the order-received page once the transaction is finalized.
+morkva Payment Gateway for NovaPay integrates the NovaPay Internet Acquiring API as a WooCommerce payment method. After clicking Pay at checkout the customer is redirected to NovaPay's hosted page, and is automatically returned to the order-received page once the transaction is finalized.
 
 = Features =
 
@@ -63,6 +63,9 @@ Not in this release. Refunds are planned.
 On the order-received page the plugin queries NovaPay's `get-status` endpoint and updates the order accordingly, so the status is synced even when the server-to-server postback is delayed, blocked, or lost.
 
 == Changelog ==
+
+= 0.2.4 =
+* [dev] перевірили сумісність з WordPress 7.2
 
 = 0.2.3 =
 * [fix] fixed version critical error  

@@ -176,8 +176,8 @@ msgstr "morkva"
 
 #. Name of the plugin
 #: includes/admin/class-mrkv-np-order-meta-box.php:39
-msgid "morkva NovaPay"
-msgstr "morkva NovaPay"
+msgid "morkva Payment Gateway for NovaPay"
+msgstr "morkva Payment Gateway for NovaPay"
 
 #: includes/admin/class-mrkv-np-order-meta-box.php:73
 msgid "No NovaPay data yet. Waiting for postback."
