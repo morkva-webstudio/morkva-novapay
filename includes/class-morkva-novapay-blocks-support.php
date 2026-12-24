@@ -18,13 +18,12 @@ final class Mrkv_NovaPay_Blocks_Support extends AbstractPaymentMethodType {
 	public function get_payment_method_script_handles() {
 		$handle = 'mrkv-novapay-blocks';
 		$src    = plugins_url( 'assets/js/blocks/novapay-block.js', MRKV_NOVAPAY_FILE );
-		$path   = plugin_dir_path( MRKV_NOVAPAY_FILE ) . 'assets/js/blocks/novapay-block.js';
 
 		wp_register_script(
 			$handle,
 			$src,
 			[ 'wc-blocks-registry', 'wp-element', 'wp-html-entities' ],
-			file_exists( $path ) ? (string) filemtime( $path ) : MRKV_NOVAPAY_VERSION,
+			MRKV_NOVAPAY_VERSION,
 			true
 		);
 
