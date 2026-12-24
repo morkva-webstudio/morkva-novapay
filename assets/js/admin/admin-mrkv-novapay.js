@@ -1,36 +1,34 @@
-jQuery(window).on('load', function() {
-	/**
-	 * Convert checkbox to radio
-	 * */
-	function check_radio_checkbox_image(){
-		var black_checked =  jQuery('#woocommerce_mrkv_novapay_novapay_image_type_black').is(':checked');
-		var white_checked =  jQuery('#woocommerce_mrkv_novapay_novapay_image_type_white').is(':checked');
-		var mini_checked =  jQuery('#woocommerce_mrkv_novapay_novapay_image_type_mini').is(':checked');
+( function () {
+	// Live preview of the checkout logo next to its select: variant, background and height.
+	const cfg = window.MrkvNovaPayAdmin || {};
+	const logoSelect = document.getElementById( 'woocommerce_mrkv_novapay_logo' );
+	const logoHeight = document.getElementById( 'woocommerce_mrkv_novapay_logo_height' );
 
-		if(black_checked && white_checked && mini_checked){
-			jQuery('#woocommerce_mrkv_novapay_novapay_image_type_white').prop( "checked", false );
-		}
+	if ( ! logoSelect || ! cfg.logos ) {
+		return;
 	}
 
-	// Convert
-	check_radio_checkbox_image();
+	const preview = document.createElement( 'span' );
+	preview.className = 'mrkv-novapay-logo-preview';
+	const img = document.createElement( 'img' );
+	img.alt = 'NovaPay';
+	preview.appendChild( img );
+	logoSelect.insertAdjacentElement( 'afterend', preview );
 
-	jQuery('#woocommerce_mrkv_novapay_novapay_image_type_black').change(function(){
-		if(jQuery(this).is(':checked')){
-			jQuery('#woocommerce_mrkv_novapay_novapay_image_type_white').prop( "checked", false );
-			jQuery('#woocommerce_mrkv_novapay_novapay_image_type_mini').prop( "checked", false );
+	const update = () => {
+		const variant = logoSelect.value;
+		const height = Math.min( 80, Math.max( 12, parseInt( logoHeight && logoHeight.value, 10 ) || 24 ) );
+		preview.hidden = ! cfg.logos[ variant ];
+		preview.classList.toggle( 'is-dark', 'dark' === variant );
+		if ( cfg.logos[ variant ] ) {
+			img.src = cfg.logos[ variant ];
+			img.style.height = height + 'px';
 		}
-	});
-	jQuery('#woocommerce_mrkv_novapay_novapay_image_type_white').change(function(){
-		if(jQuery(this).is(':checked')){
-			jQuery('#woocommerce_mrkv_novapay_novapay_image_type_black').prop( "checked", false );
-			jQuery('#woocommerce_mrkv_novapay_novapay_image_type_mini').prop( "checked", false );
-		}
-	});
-	jQuery('#woocommerce_mrkv_novapay_novapay_image_type_mini').change(function(){
-		if(jQuery(this).is(':checked')){
-			jQuery('#woocommerce_mrkv_novapay_novapay_image_type_black').prop( "checked", false );
-			jQuery('#woocommerce_mrkv_novapay_novapay_image_type_white').prop( "checked", false );
-		}
-	});
-});
+	};
+
+	logoSelect.addEventListener( 'change', update );
+	if ( logoHeight ) {
+		logoHeight.addEventListener( 'input', update );
+	}
+	update();
+} )();

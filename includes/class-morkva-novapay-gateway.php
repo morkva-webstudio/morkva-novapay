@@ -60,52 +60,111 @@ class Mrkv_NovaPay_Gateway extends WC_Payment_Gateway {
 		<?php
 	}
 
-    function morkva_novapay_gateway_icon( $icon, $id ) 
-    {
-        if ( $id === 'mrkv_novapay' && !is_admin() ) 
-        {
-            if($this->get_option( 'hide_image' ) == 'no')
-            {
-                $height_btn = '';
 
-                if($this->get_option( 'novapay_image_height' )  != 'no' && $this->get_option( 'novapay_image_height' )  != '')
-                {
-                    $height_btn = 'style="width: auto; height: ' . $this->get_option( 'novapay_image_height' ) . 'px; padding-top: 0.6%;"';
-                }
-                else
-                {
-                    $height_btn = 'style="width: 100%; max-width: 100px; padding-top: 0"';
-                }
+	public function morkva_novapay_gateway_icon( $icon, $id ) {
+		if ( 'mrkv_novapay' !== $id ) {
+			return $icon;
+		}
 
-                if($this->get_option( 'url_novapay_img' ))
-                {
-                    return '<img ' . $height_btn . ' src="' . $this->get_option( 'url_novapay_img' ) . '" > '; 
-                }
-                else
-                {
-                    if($this->get_option( 'novapay_image_type_black' ) != 'no')
-                    {
-                        return '<img ' . $height_btn . ' src="' . plugin_dir_url(MRKV_NOVAPAY_FILE) . 'assets/images/novapay-logo-white.svg' . '" > '; 
-                    }
-					elseif($this->get_option( 'novapay_image_type_mini' ) != 'no')
-                    {
-                        return '<img ' . $height_btn . ' src="' . plugin_dir_url(MRKV_NOVAPAY_FILE) . 'assets/images/novapay-logo-mini.svg' . '" > '; 
-                    }
-                    else
-                    {
-                        return '<img ' . $height_btn . ' src="' . plugin_dir_url(MRKV_NOVAPAY_FILE) . 'assets/images/novapay-logo-black.svg' . '" > '; 
-                    }
-                }
-            }
-        }
-        elseif($id === 'mrkv_novapay' && is_admin())
-        {
-            $admin_url = $this->get_admin_icon_url();
-            return '<img src="' . esc_url( $admin_url ) . '" alt="' . esc_attr( $this->title ) . '" style="max-width: 100px; height: auto;" />';
-        }
-        
-        return $icon;
-    }
+		if ( is_admin() ) {
+			return '<img src="' . esc_url( $this->get_admin_icon_url() ) . '" alt="' . esc_attr( $this->title ) . '" style="max-width: 100px; height: auto;" />';
+		}
+
+		$logo = self::logo( $this->settings );
+
+		// No logo chosen: nothing, not the default icon WooCommerce built from $this->icon.
+		if ( '' === $logo['url'] ) {
+			return '';
+		}
+
+		return '<img class="mrkv-novapay-checkout-logo" style="' . esc_attr( $logo['style'] ) . '" src="' . esc_url( $logo['url'] ) . '" alt="NovaPay" />';
+	}
+
+	/**
+	 * The NovaPay logos to choose from: variant => URL. The file names say the colour of the
+	 * lettering: "white" has dark lettering for a light background, "black" — light lettering.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function logo_urls(): array {
+		$base = plugin_dir_url( MRKV_NOVAPAY_FILE ) . 'assets/images/';
+		return [
+			'light' => $base . 'novapay-logo-white.svg',
+			'dark'  => $base . 'novapay-logo-black.svg',
+			'icon'  => $base . 'novapay-logo-mini.svg',
+		];
+	}
+
+	/**
+	 * Checkout logo for these settings, the same for the classic and the block checkout:
+	 * url ('' — none), inline style, height in px (0 — the old size, until the shop saves the new fields).
+	 *
+	 * @param array $settings Gateway settings.
+	 * @return array{url:string,style:string,height:int}
+	 */
+	public static function logo( array $settings ): array {
+		$saved   = isset( $settings['logo'] );
+		$variant = $saved ? (string) $settings['logo'] : self::legacy_logo_variant( $settings );
+		$urls    = self::logo_urls();
+
+		if ( ! isset( $urls[ $variant ] ) ) {
+			return [ 'url' => '', 'style' => '', 'height' => 0 ];
+		}
+
+		$custom = trim( (string) ( $settings['url_novapay_img'] ?? '' ) );
+		$url    = '' !== $custom ? $custom : $urls[ $variant ];
+
+		if ( $saved ) {
+			$height = self::clamp_height( $settings['logo_height'] ?? 24 );
+			return [
+				'url'    => $url,
+				'style'  => 'height:' . $height . 'px;width:auto;max-width:100%;display:inline-block;vertical-align:middle;',
+				'height' => $height,
+			];
+		}
+
+		// Before 0.3.0: the old height, or 100 px wide.
+		$old = absint( $settings['novapay_image_height'] ?? 0 );
+		return [
+			'url'    => $url,
+			'style'  => $old ? 'width:auto;height:' . $old . 'px;padding-top:0.6%;' : 'width:100%;max-width:100px;padding-top:0;',
+			'height' => 0,
+		];
+	}
+
+	/**
+	 * The logo the old fields (before 0.3.0) chose: "Hide logo", then the first checked style box
+	 * in the order the old code read them ("For white background" is checked by default).
+	 *
+	 * @param array $old Gateway settings.
+	 */
+	public static function legacy_logo_variant( array $old ): string {
+		if ( 'yes' === ( $old['hide_image'] ?? 'no' ) ) {
+			return '';
+		}
+		if ( 'no' !== ( $old['novapay_image_type_black'] ?? 'yes' ) ) {
+			return 'light';
+		}
+		if ( 'no' !== ( $old['novapay_image_type_mini'] ?? 'no' ) ) {
+			return 'icon';
+		}
+		return 'dark';
+	}
+
+	/**
+	 * Height that keeps the size the old "Image height(px)" gave, or the standard 24 px.
+	 *
+	 * @param array $old Gateway settings.
+	 */
+	public static function legacy_logo_height( array $old ): int {
+		$height = absint( $old['novapay_image_height'] ?? 0 );
+		return $height ? self::clamp_height( $height ) : 24;
+	}
+
+	private static function clamp_height( $height ): int {
+		$height = absint( $height );
+		return $height ? max( 12, min( 80, $height ) ) : 24;
+	}
 
 	public function get_admin_icon_url()
     {
@@ -193,43 +252,40 @@ class Mrkv_NovaPay_Gateway extends WC_Payment_Gateway {
 				'default'           => '3',
 				'custom_attributes' => [ 'min' => '0', 'max' => '60', 'step' => '1' ],
 			],
-			'novapay_image_type_black' => array(
-                'title' => __( 'Image style', 'morkva-novapay' ),
-                'type' => 'checkbox',
-                'label' => __( 'For white background', 'morkva-novapay' ) . '<span></span><p style="padding: 20px;"><img style="width: 200px;" src="' . plugin_dir_url(MRKV_NOVAPAY_FILE) . 'assets/images/novapay-logo-black.svg"></p>',
-                'default' => 'yes'
-            ),
-            'novapay_image_type_white' => array(
-                'title' => '',
-                'type' => 'checkbox',
-                'label' => __( 'For black background', 'morkva-novapay' ) . '<span></span><p style="background: #676767; padding: 20px; border-radius: 10px;"><img style="width: 200px;" src="' . plugin_dir_url(MRKV_NOVAPAY_FILE) . 'assets/images/novapay-logo-white.svg"></p>',
-                'default' => 'no'
-            ),
-			'novapay_image_type_mini' => array(
-                'title' => '',
-                'type' => 'checkbox',
-                'label' => __( 'Only icon', 'morkva-novapay' ) . '<span></span><p style="padding: 20px;"><img style="width: 100px;" src="' . plugin_dir_url(MRKV_NOVAPAY_FILE) . 'assets/images/novapay-logo-mini.svg"></p>',
-                'default' => 'no'
-            ),
-            'novapay_image_height' => array(
-                'title' => __( 'Image height(px)', 'morkva-novapay' ),
-                'type' => 'number',
-                'label' => '',
-                'default' => ''
-            ),
-            'hide_image' => array(
-                'title' => __( 'Hide logo', 'morkva-novapay' ),
-                'type' => 'checkbox',
-                'label' => '<span>' . __( 'If checked, Novapay logo or custom logo will not be displayed by the payment method title', 'morkva-novapay' ) . '</span>',
-                'default' => 'no'
-            ),
-            'url_novapay_img' => array(
-                'title'       => __( 'Custom logo url', 'morkva-novapay' ),
-                'type'        => 'text',
-                'desc_tip'    => true,
-                'description' => __( 'Enter full url to image', 'morkva-novapay' ),
-                'default'     => '',
-            ),
+			'title_logo' => [
+				'title'       => __( 'Logo Settings', 'morkva-novapay' ),
+				'type'        => 'title',
+				'description' => __( 'Configure the display of the payment method logo on the checkout page', 'morkva-novapay' ),
+			],
+			'logo' => [
+				'title'       => __( 'Logo at checkout', 'morkva-novapay' ),
+				'type'        => 'select',
+				'options'     => [
+					''      => __( 'No logo', 'morkva-novapay' ),
+					'light' => __( 'For a light background', 'morkva-novapay' ),
+					'dark'  => __( 'For a dark background', 'morkva-novapay' ),
+					'icon'  => __( 'Icon only', 'morkva-novapay' ),
+				],
+				'description' => __( 'Shown next to the payment method name.', 'morkva-novapay' ),
+				// Until the shop saves this field, the choice it made with the old logo fields.
+				'default'     => self::legacy_logo_variant( (array) get_option( 'woocommerce_mrkv_novapay_settings', [] ) ),
+				'desc_tip'    => true,
+			],
+			'logo_height' => [
+				'title'             => __( 'Logo height, px', 'morkva-novapay' ),
+				'type'              => 'number',
+				// One standard height for the payment logos of all morkva plugins; a shop that set the
+				// old height keeps it.
+				'default'           => (string) self::legacy_logo_height( (array) get_option( 'woocommerce_mrkv_novapay_settings', [] ) ),
+				'custom_attributes' => [ 'min' => '12', 'max' => '80', 'step' => '1' ],
+			],
+			'url_novapay_img' => [
+				'title'       => __( 'Custom logo url', 'morkva-novapay' ),
+				'type'        => 'text',
+				'desc_tip'    => true,
+				'description' => __( 'Full URL of your own image: shown instead of the NovaPay logo chosen above.', 'morkva-novapay' ),
+				'default'     => '',
+			],
 			'debug' => [
 				'title'   => __( 'Debug log', 'morkva-novapay' ),
 				'type'    => 'checkbox',
