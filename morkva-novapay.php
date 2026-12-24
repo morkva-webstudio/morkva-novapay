@@ -47,6 +47,7 @@ function mrkv_novapay_init() {
 
 	if ( is_admin() ) {
 		require_once $base . 'includes/admin/class-mrkv-np-order-meta-box.php';
+		require_once $base . 'includes/admin/class-mrkv-novapay-sidebar.php';
 		Mrkv_NP_Order_Meta_Box::register();
 	}
 
