@@ -14,6 +14,7 @@ class Mrkv_NP_Postback {
 	const META_CARD_TYPE        = '_mrkv_np_card_type';
 	const META_CARD_BANK        = '_mrkv_np_card_bank';
 	const META_CARD_COUNTRY     = '_mrkv_np_card_country';
+	const META_OPERATION_ID     = '_mrkv_np_operation_id';
 
 	public static function register(): void {
 		add_action( 'woocommerce_api_mrkv_novapay', [ __CLASS__, 'handle' ] );
@@ -215,6 +216,11 @@ class Mrkv_NP_Postback {
 				break;
 
 			case 'voided':
+				// After a refund from the order screen the order is (being) refunded: not cancelled.
+				if ( $order->get_total_refunded() > 0 ) {
+					$order->add_order_note( __( 'NovaPay: refund confirmed.', 'morkva-novapay' ) );
+					break;
+				}
 				$order->update_status( 'cancelled', __( 'NovaPay: session voided.', 'morkva-novapay' ) );
 				break;
 

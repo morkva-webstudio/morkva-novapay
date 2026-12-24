@@ -17,7 +17,7 @@ class Mrkv_NovaPay_Gateway extends WC_Payment_Gateway {
 		$this->description = $this->get_option( 'description', '' );
 		$this->enabled     = $this->get_option( 'enabled', 'no' );
 
-		$this->supports = [ 'products' ];
+		$this->supports = [ 'products', 'refunds' ];
 
 		add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, [ $this, 'process_admin_options' ] );
 		add_action( 'woocommerce_thankyou_' . $this->id, [ $this, 'sync_on_thankyou' ], 5 );
@@ -413,6 +413,12 @@ class Mrkv_NovaPay_Gateway extends WC_Payment_Gateway {
 				'products'    => $this->build_products( $order ),
 			] );
 
+			// The operation id is what a partial refund names (void → operations[].id).
+			if ( ! empty( $payment['id'] ) ) {
+				$order->update_meta_data( Mrkv_NP_Postback::META_OPERATION_ID, (string) $payment['id'] );
+				$order->save();
+			}
+
 			$redirect = (string) ( $payment['url'] ?? $session['url'] ?? '' );
 			if ( '' === $redirect ) {
 				throw new RuntimeException( 'NovaPay did not return a payment URL' );
@@ -436,6 +442,90 @@ class Mrkv_NovaPay_Gateway extends WC_Payment_Gateway {
 			);
 			return [ 'result' => 'failure' ];
 		}
+	}
+
+	/**
+	 * Refund through NovaPay void: the whole payment without operations, a part of it with the
+	 * operation and the amount. NovaPay allows a partial refund from 30 minutes after the payment;
+	 * after a partial refund a full one is no longer possible, only partial ones.
+	 *
+	 * @param int        $order_id Order ID.
+	 * @param float|null $amount   Amount to refund.
+	 * @param string     $reason   Reason.
+	 * @return bool|WP_Error
+	 */
+	public function process_refund( $order_id, $amount = null, $reason = '' ) {
+		$order = wc_get_order( $order_id );
+		if ( ! $order ) {
+			return new WP_Error( 'mrkv_novapay_refund', __( 'Order not found.', 'morkva-novapay' ) );
+		}
+
+		$session_id = (string) $order->get_meta( Mrkv_NP_Postback::META_SESSION_ID );
+		$amount     = (float) $amount;
+		if ( '' === $session_id || $amount <= 0 ) {
+			return new WP_Error( 'mrkv_novapay_refund', __( 'This order has no NovaPay payment to refund.', 'morkva-novapay' ) );
+		}
+
+		// WooCommerce saves the refund before it calls the gateway: the total already counts this one.
+		$earlier = (float) $order->get_total_refunded() - $amount;
+		$full    = $earlier < 0.01 && abs( $amount - (float) $order->get_total() ) < 0.01;
+
+		try {
+			$client = new Mrkv_NP_Client( $this->settings );
+
+			if ( $full ) {
+				$client->void_session( $session_id );
+			} else {
+				$operation_id = $this->operation_id( $order, $client, $session_id );
+				if ( '' === $operation_id ) {
+					throw new RuntimeException( __( 'NovaPay did not give the payment operation for a partial refund.', 'morkva-novapay' ) );
+				}
+				$client->void_session( $session_id, [
+					[
+						'id'            => $operation_id,
+						'refund_amount' => number_format( $amount, 2, '.', '' ),
+					],
+				] );
+			}
+		} catch ( Throwable $e ) {
+			wc_get_logger()->error( 'process_refund: ' . $e->getMessage(), [ 'source' => 'morkva-novapay' ] );
+			return new WP_Error(
+				'mrkv_novapay_refund',
+				sprintf(
+					/* translators: %s: error message returned by NovaPay API */
+					__( 'NovaPay refused the refund: %s', 'morkva-novapay' ),
+					wp_strip_all_tags( html_entity_decode( $e->getMessage(), ENT_QUOTES ) )
+				)
+			);
+		}
+
+		$order->add_order_note( sprintf(
+			/* translators: 1: refunded amount, 2: "full" or "partial" */
+			__( 'NovaPay: refund of %1$s sent (%2$s).', 'morkva-novapay' ),
+			wc_price( $amount, [ 'currency' => $order->get_currency() ] ),
+			$full ? __( 'full', 'morkva-novapay' ) : __( 'partial', 'morkva-novapay' )
+		) );
+
+		return true;
+	}
+
+	/**
+	 * Payment operation of the order: saved at checkout (since 0.3.0), else the first operation
+	 * get-status lists for the session (orders paid before).
+	 */
+	private function operation_id( WC_Order $order, Mrkv_NP_Client $client, string $session_id ): string {
+		$saved = (string) $order->get_meta( Mrkv_NP_Postback::META_OPERATION_ID );
+		if ( '' !== $saved ) {
+			return $saved;
+		}
+
+		$status = $client->get_status( $session_id );
+		$id     = (string) ( $status['operations'][0]['transaction_id'] ?? '' );
+		if ( '' !== $id ) {
+			$order->update_meta_data( Mrkv_NP_Postback::META_OPERATION_ID, $id );
+			$order->save();
+		}
+		return $id;
 	}
 
 	private function build_products( WC_Order $order ): array {
