@@ -14,10 +14,57 @@ class Mrkv_NP_Order_Meta_Box {
 	/** The id the box has had since 0.1: a position the admin dragged it to is kept. */
 	const BOX_ID = 'mrkv_novapay_order_meta';
 
+	/** AJAX action (and nonce action) of "Check payment status". */
+	const STATUS_ACTION = 'mrkv_novapay_admin_status';
+
 	public static function register(): void {
 		add_action( 'add_meta_boxes', [ __CLASS__, 'add' ], 30, 2 );
 		add_action( 'admin_enqueue_scripts', [ __CLASS__, 'mrkv_novapay_styles_and_scripts' ] );
 		add_action( 'woocommerce_admin_order_data_header_right', [ __CLASS__, 'header_logo' ] );
+		add_action( 'wp_ajax_' . self::STATUS_ACTION, [ __CLASS__, 'ajax_status' ] );
+	}
+
+	/**
+	 * "Check payment status": asks NovaPay for the session (get-status) and applies the answer the
+	 * same way as the Thank you page does. The page reloads afterwards to show the new state.
+	 */
+	public static function ajax_status(): void {
+		check_ajax_referer( self::STATUS_ACTION, 'nonce' );
+
+		if ( ! current_user_can( 'edit_shop_orders' ) ) {
+			wp_send_json_error( [ 'message' => __( 'You are not allowed to do this.', 'morkva-novapay' ) ], 403 );
+		}
+
+		$order      = wc_get_order( absint( $_POST['order_id'] ?? 0 ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked above.
+		$session_id = self::applies( $order ) ? (string) $order->get_meta( Mrkv_NP_Postback::META_SESSION_ID ) : '';
+		if ( '' === $session_id ) {
+			wp_send_json_error( [ 'message' => __( 'This order has no NovaPay payment.', 'morkva-novapay' ) ], 400 );
+		}
+
+		$settings = (array) get_option( 'woocommerce_mrkv_novapay_settings', [] );
+		if ( ! Mrkv_NP_Postback::fetch_details( $order, $session_id, $settings ) ) {
+			wp_send_json_error( [ 'message' => __( 'NovaPay did not answer. Details are in the log.', 'morkva-novapay' ) ], 502 );
+		}
+
+		wp_send_json_success( [ 'status' => (string) $order->get_meta( Mrkv_NP_Postback::META_LAST_STATUS ) ] );
+	}
+
+	/**
+	 * "Check payment status" for an unpaid order with a NovaPay session (assets/js/admin/order-box.js).
+	 *
+	 * @param WC_Order $order Order.
+	 */
+	public static function status_button( WC_Order $order ): void {
+		if ( $order->is_paid() || '' === (string) $order->get_meta( Mrkv_NP_Postback::META_SESSION_ID ) ) {
+			return;
+		}
+
+		printf(
+			'<div class="mrkv-novapay-status"><button type="button" class="button" data-mrkv-order="%1$s" data-mrkv-nonce="%2$s">%3$s</button><p class="mrkv-novapay-status__result" aria-live="polite"></p></div>',
+			esc_attr( (string) $order->get_id() ),
+			esc_attr( wp_create_nonce( self::STATUS_ACTION ) ),
+			esc_html__( 'Check payment status', 'morkva-novapay' )
+		);
 	}
 
 	public static function mrkv_novapay_styles_and_scripts() {
@@ -56,6 +103,16 @@ class Mrkv_NP_Order_Meta_Box {
 
 		// Meta boxes are added before the admin header prints the styles, so this still lands in <head>.
 		wp_enqueue_style( 'mrkv-novapay-order', plugin_dir_url( MRKV_NOVAPAY_FILE ) . 'assets/css/morkva-novapay-order.css', array(), MRKV_NOVAPAY_VERSION );
+		wp_enqueue_script( 'mrkv-novapay-order', plugin_dir_url( MRKV_NOVAPAY_FILE ) . 'assets/js/admin/order-box.js', array(), MRKV_NOVAPAY_VERSION, true );
+		wp_localize_script(
+			'mrkv-novapay-order',
+			'MrkvNovaPayOrder',
+			array(
+				'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
+				'action'   => self::STATUS_ACTION,
+				'checking' => __( 'Checking…', 'morkva-novapay' ),
+			)
+		);
 	}
 
 	/**
@@ -133,6 +190,7 @@ class Mrkv_NP_Order_Meta_Box {
 		// A session alone (the buyer has not paid yet) is no payment details.
 		if ( ! array_diff_key( $values, [ __( 'Session ID', 'morkva-novapay' ) => '' ] ) ) {
 			echo '<p>' . esc_html__( 'Payment details appear here once NovaPay confirms the payment.', 'morkva-novapay' ) . '</p>';
+			self::status_button( $order );
 			return;
 		}
 
@@ -146,6 +204,8 @@ class Mrkv_NP_Order_Meta_Box {
 		if ( '' !== $receipt ) {
 			echo '<p class="mrkv-novapay-box__receipt"><a href="' . esc_url( $receipt ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'NovaPay receipt (PDF)', 'morkva-novapay' ) . '</a></p>';
 		}
+
+		self::status_button( $order );
 	}
 
 	/**
