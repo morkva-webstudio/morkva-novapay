@@ -1,10 +1,3 @@
-label[for="woocommerce_mrkv_novapay_novapay_image_type_black"],
-label[for="woocommerce_mrkv_novapay_novapay_image_type_white"],
-label[for="woocommerce_mrkv_novapay_novapay_image_type_mini"]{
-	display: flex !important;
-    align-items: center;
-    gap: 10px;
-}
 #woocommerce_mrkv_novapay_description,
 #woocommerce_mrkv_novapay_instructions,
 p.description
@@ -25,18 +18,32 @@ td label[for="woocommerce_mrkv_novapay-prepay_enabled"],
 td label[for="woocommerce_mrkv_novapay-prepay_hide_image"]{color: transparent;}
 .morkva-settings-sidebar img{width: 10px;}
 .morkva-settings-sidebar a img{    filter: brightness(100);}
-tr:has(#woocommerce_mrkv_novapay_novapay_image_type_white) th, tr:has(#woocommerce_mrkv_novapay_novapay_image_type_white) td,
-tr:has(#woocommerce_mrkv_novapay_novapay_image_type_mini) th, tr:has(#woocommerce_mrkv_novapay_novapay_image_type_mini) td,
-tr:has(#woocommerce_mrkv_novapay_novapay_image_type_black) th, tr:has(#woocommerce_mrkv_novapay_novapay_image_type_black) td{
-    padding-top: 0;
-    padding-bottom: 0;
-    line-height: 1;
+/* Checkout logo preview next to its select (assets/js/admin/admin-mrkv-novapay.js). */
+.mrkv-novapay-logo-preview {
+	display: inline-flex;
+	align-items: center;
+	margin-left: 10px;
+	padding: 8px 10px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+	vertical-align: middle;
 }
-.form-table td fieldset label[for="woocommerce_mrkv_novapay_novapay_image_type_white"],
-.form-table td fieldset label[for="woocommerce_mrkv_novapay-prepay_novapay_image_type_white"]{
-    margin-top: -30px !important;
-    margin-bottom: -52px !important;
+
+.mrkv-novapay-logo-preview.is-dark {
+	background: #1d2327;
 }
+
+.mrkv-novapay-logo-preview[hidden] {
+	display: none;
+}
+
+.mrkv-novapay-logo-preview img {
+	display: block;
+	max-width: 400px;
+	width: auto;
+}
+
 @media(max-width: 768px){
     .morkva-settings-wrapper{flex-direction: column;}
 }

@@ -32,10 +32,15 @@ final class Mrkv_NovaPay_Blocks_Support extends AbstractPaymentMethodType {
 	}
 
 	public function get_payment_method_data() {
+		$logo = Mrkv_NovaPay_Gateway::logo( (array) $this->settings );
+
 		return [
 			'title'       => $this->settings['title'] ?? 'NovaPay',
 			'description' => $this->settings['description'] ?? '',
 			'supports'    => [ 'products' ],
+			'icon'        => $logo['url'],
+			// Height chosen in the settings; 0 keeps the old look until the shop saves them.
+			'icon_height' => $logo['height'],
 		];
 	}
 }

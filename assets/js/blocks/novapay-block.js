@@ -6,10 +6,18 @@
 	const title = settings.title || 'NovaPay';
 	const description = settings.description || '';
 
+	// WooCommerce caps label images at 24px (max-height): the chosen height goes inline.
+	const logoStyle = settings.icon_height
+		? { height: settings.icon_height + 'px', maxHeight: settings.icon_height + 'px', width: 'auto', maxWidth: '100%' }
+		: { width: '100%', maxWidth: '100px' };
+
 	const Label = () => window.wp.element.createElement(
 		'span',
 		{ className: 'wc-block-components-payment-method-label' },
-		title
+		settings.icon
+			? window.wp.element.createElement( 'img', { src: settings.icon, alt: 'NovaPay', className: 'mrkv-novapay-checkout-logo', style: logoStyle } )
+			: null,
+		settings.icon ? '  ' + title : title
 	);
 
 	const Content = () => window.wp.element.createElement(
