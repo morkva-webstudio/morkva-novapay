@@ -29,6 +29,19 @@ add_action( 'before_woocommerce_init', function () {
 } );
 
 add_action( 'plugins_loaded', 'mrkv_novapay_init' );
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'mrkv_novapay_action_links' );
+
+/**
+ * "Settings" first in the plugin row on the Plugins screen.
+ *
+ * @param array $links Plugin action links.
+ * @return array
+ */
+function mrkv_novapay_action_links( $links ) {
+	$url = admin_url( 'admin.php?page=wc-settings&tab=checkout&section=mrkv_novapay' );
+	array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'morkva-novapay' ) . '</a>' );
+	return $links;
+}
 
 function mrkv_novapay_init() {
 	if ( ! class_exists( 'WC_Payment_Gateway' ) ) {
