@@ -39,8 +39,9 @@ final class Mrkv_NovaPay_Blocks_Support extends AbstractPaymentMethodType {
 			'description' => $this->settings['description'] ?? '',
 			'supports'    => [ 'products' ],
 			'icon'        => $logo['url'],
-			// Height chosen in the settings; 0 keeps the old look until the shop saves them.
-			'icon_height' => $logo['height'],
+			// The block checkout had no logo before 0.3.0, so no old look to keep: the height chosen,
+			// else the old "Image height(px)" or the standard 24 px.
+			'icon_height' => $logo['height'] ? $logo['height'] : Mrkv_NovaPay_Gateway::legacy_logo_height( (array) $this->settings ),
 		];
 	}
 }

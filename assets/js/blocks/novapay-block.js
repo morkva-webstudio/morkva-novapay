@@ -7,9 +7,8 @@
 	const description = settings.description || '';
 
 	// WooCommerce caps label images at 24px (max-height): the chosen height goes inline.
-	const logoStyle = settings.icon_height
-		? { height: settings.icon_height + 'px', maxHeight: settings.icon_height + 'px', width: 'auto', maxWidth: '100%' }
-		: { width: '100%', maxWidth: '100px' };
+	const height = settings.icon_height || 24;
+	const logoStyle = { height: height + 'px', maxHeight: height + 'px', width: 'auto', maxWidth: '100%' };
 
 	const Label = () => window.wp.element.createElement(
 		'span',
