@@ -14,6 +14,7 @@ class Mrkv_NP_Postback {
 	const META_CARD_TYPE        = '_mrkv_np_card_type';
 	const META_CARD_BANK        = '_mrkv_np_card_bank';
 	const META_CARD_COUNTRY     = '_mrkv_np_card_country';
+	const META_RECEIPT_URL      = '_mrkv_np_receipt_url';
 	const META_OPERATION_ID     = '_mrkv_np_operation_id';
 
 	public static function register(): void {
@@ -76,8 +77,31 @@ class Mrkv_NP_Postback {
 
 		self::apply_data( $order, $data );
 
+		// The postback has no receipt link: get-status gives it, once, for a paid session.
+		if ( 'paid' === $status && '' === (string) $order->get_meta( self::META_RECEIPT_URL ) ) {
+			self::fetch_details( $order, $session_id, $settings );
+		}
+
 		status_header( 200 );
 		exit;
+	}
+
+	/**
+	 * Asks NovaPay for the session (get-status) and applies the answer: status, payment details,
+	 * receipt link. Errors only go to the log.
+	 */
+	public static function fetch_details( WC_Order $order, string $session_id, array $settings ): bool {
+		try {
+			$data = ( new Mrkv_NP_Client( $settings ) )->get_status( $session_id );
+			if ( empty( $data['status'] ) ) {
+				return false;
+			}
+			self::apply_data( $order, $data );
+			return true;
+		} catch ( Throwable $e ) {
+			self::log( 'get-status: ' . $e->getMessage(), 'error', true );
+			return false;
+		}
 	}
 
 	/**
@@ -122,13 +146,13 @@ class Mrkv_NP_Postback {
 			return false;
 		}
 
-		$last = (string) $order->get_meta( self::META_LAST_STATUS );
-		if ( $last === $status ) {
-			return false;
+		// The same status again (postback, then get-status) changes nothing in the order, but can
+		// still bring details the first answer did not have, such as the receipt link.
+		$changed = (string) $order->get_meta( self::META_LAST_STATUS ) !== $status;
+		if ( $changed ) {
+			self::apply_status( $order, $status, $data );
+			$order->update_meta_data( self::META_LAST_STATUS, $status );
 		}
-
-		self::apply_status( $order, $status, $data );
-		$order->update_meta_data( self::META_LAST_STATUS, $status );
 
 		$scalar_map = [
 			'paytype'           => self::META_PAYTYPE,
@@ -136,6 +160,7 @@ class Mrkv_NP_Postback {
 			'APPROVAL'          => self::META_APPROVAL,
 			'terminal_name'     => self::META_TERMINAL_NAME,
 			'processing_result' => self::META_PROCESSING_RESULT,
+			'receipt_url'       => self::META_RECEIPT_URL,
 		];
 		foreach ( $scalar_map as $field => $meta_key ) {
 			if ( isset( $data[ $field ] ) && '' !== $data[ $field ] && null !== $data[ $field ] ) {
@@ -159,7 +184,7 @@ class Mrkv_NP_Postback {
 		}
 
 		$order->save();
-		return true;
+		return $changed;
 	}
 
 	private static function find_order_by_session( string $session_id, array $data ): ?WC_Order {

@@ -25,139 +25,40 @@ class Mrkv_NovaPay_Gateway extends WC_Payment_Gateway {
 	}
 
 	public function admin_options() {
-        $back_link = admin_url( 'admin.php?page=wc-settings&tab=checkout' );
-        ?>
-        <style>
-            #woocommerce_mrkv_novapay_description,#woocommerce_mrkv_novapay_private_key,#woocommerce_mrkv_novapay_novapay_public_key,label[for="woocommerce_mrkv_novapay_debug"],p.description{max-width: 400px;}
-            .morkva-settings-main > h2 + p{display: none !important;}
-            td label[for="woocommerce_morkva-iban_enabled"]{color: transparent;}
-            .morkva-settings-sidebar img{width: 10px;}
-            .morkva-settings-sidebar a img{filter: brightness(100);}
-            @media(max-width: 768px){
-                .morkva-settings-wrapper{flex-direction: column;}
-            }
-        </style>
-        <div class="morkva-settings-wrapper" style="display: flex; justify-content: space-between; align-items: flex-start; margin-top: 20px;">
-            
-            <div class="morkva-settings-main" style="flex: 3;">
-                <h2 class="wc-admin-header">
-                    <small>
-                        <a href="<?php echo esc_url( $back_link ); ?>" aria-label="<?php esc_attr_e( 'Return to payments', 'woocommerce' ); ?>">
-                            <span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
-                        </a>
-                    </small>
-                    <?php echo esc_html( $this->method_title ); ?>
-                </h2>
-
-                <?php echo wpautop( $this->method_description ); ?>
-                
-                <table class="form-table">
-                    <?php $this->generate_settings_html(); ?>
-                </table>
-            </div>
-            <div class="morkva-settings-sidebar" style="flex: 1; min-width: 250px;">
-				<div class="morkva-settings-sidebar_inner" style="background: #fff; padding: 20px; border: 1px solid #ccd0d4; border-radius: 4px;margin-bottom:15px;">
-					<h3 style="margin-top: 0;"><?php echo __( 'Like this plugin?', 'morkva-novapay' ); ?></h3>
-					<p>
-						<?php echo __( 'Support our efforts with a', 'morkva-novapay' ) . ' '; ?>
-						<img src="<?php echo plugins_url( '../assets/images/star.svg', __FILE__ ); ?>" alt="Star" alt="Star">
-						<img src="<?php echo plugins_url( '../assets/images/star.svg', __FILE__ ); ?>" alt="Star" alt="Star">
-						<img src="<?php echo plugins_url( '../assets/images/star.svg', __FILE__ ); ?>" alt="Star" alt="Star">
-						<img src="<?php echo plugins_url( '../assets/images/star.svg', __FILE__ ); ?>" alt="Star" alt="Star">
-						<img src="<?php echo plugins_url( '../assets/images/star.svg', __FILE__ ); ?>" alt="Star" alt="Star">
-						<?php echo __( 'review at', 'morkva-novapay' ) . ' <a href="https://wordpress.org/plugins/morkva-novapay/" target="_blank">WordPress.org</a>'; ?>
-					</p>
-					<a class="button button-primary" href="https://wordpress.org/plugins/morkva-novapay/" target="_blank">
-						<?php echo __( 'Leave', 'morkva-novapay' ) . ' '; ?>
-						<img src="<?php echo plugins_url( '../assets/images/star.svg', __FILE__ ); ?>" alt="Star" alt="Star">
-						<img src="<?php echo plugins_url( '../assets/images/star.svg', __FILE__ ); ?>" alt="Star" alt="Star">
-						<img src="<?php echo plugins_url( '../assets/images/star.svg', __FILE__ ); ?>" alt="Star" alt="Star">
-						<img src="<?php echo plugins_url( '../assets/images/star.svg', __FILE__ ); ?>" alt="Star" alt="Star">
-						<img src="<?php echo plugins_url( '../assets/images/star.svg', __FILE__ ); ?>" alt="Star" alt="Star">
-					</a>
-					<p>
-						<?php echo __( 'Isn’t good enough for a 5', 'morkva-novapay' ) . ' '; ?>
-						<img src="<?php echo plugins_url( '../assets/images/star.svg', __FILE__ ); ?>" alt="Star" alt="Star">? 
-						<?php echo __( 'Contact us via the widget on our website, or check out', 'morkva-novapay' ) . ' <a href="https://docs.morkva.co.ua/uk?utm_source=plugin&utm_medium=sidebar&utm_campaign=novapay_free" target="_blank">' . __( 'documentation', 'morkva-novapay' ) . '</a>'; ?>
-					</p>
-					<div class="mrkv-btns-line-sidebar" style="display: flex;gap: 4px;">
-						<a class="button button-primary" href="https://morkva.co.ua/?utm_source=plugin&utm_medium=sidebar&utm_campaign=novapay_free" target="_blank">
-							<?php echo __( 'Go to the website', 'morkva-novapay' ); ?>
-						</a>
-						<a class="button" href="https://docs.morkva.co.ua/uk?utm_source=plugin&utm_medium=sidebar&utm_campaign=novapay_free" target="_blank">
-							<?php echo __( 'Documentation', 'morkva-novapay' ); ?>
-						</a>
-					</div>
-				</div>
-				<div class="morkva-settings-sidebar_inner" style="background: #fff; padding: 20px; border: 1px solid #ccd0d4; border-radius: 4px;margin-bottom:15px;">
-					<h3 style="margin-top: 0;"><?php echo __( 'Other free plugins', 'morkva-novapay' ); ?></h3>
-					<p><?php echo __( 'All our plugins are cross-compatible', 'morkva-novapay' ); ?></p>
-					<?php
-						$mrkv_novapay_transient_key = 'morkva_plugin_management_data';
-						$mrkv_novapay_cached_data = get_transient( $mrkv_novapay_transient_key );
-						if ( false !== $mrkv_novapay_cached_data ) {
-							$mrkv_novapay_data = ( 'error' === $mrkv_novapay_cached_data ) ? false : $mrkv_novapay_cached_data;
-						} else {
-							
-							$mrkv_novapay_response = wp_remote_get( 'https://morkva.co.ua/wp-json/pluginManagementPro/v2', array(
-								'headers'     => array(),
-								'timeout'     => 6,
-								'redirection' => 5,
-								'httpversion' => '1.1',
-								'sslverify'   => true,
-							) );
-
-							if ( is_wp_error( $mrkv_novapay_response ) || 200 !== wp_remote_retrieve_response_code( $mrkv_novapay_response ) ) {
-								set_transient( $mrkv_novapay_transient_key, 'error', HOUR_IN_SECONDS );
-								$mrkv_novapay_data = false;
-							} else {
-								$mrkv_novapay_body = wp_remote_retrieve_body( $mrkv_novapay_response );
-								$mrkv_novapay_data = json_decode( $mrkv_novapay_body, true );
-
-								if ( empty( $mrkv_novapay_data ) || ! is_array( $mrkv_novapay_data ) ) {
-									set_transient( $mrkv_novapay_transient_key, 'error', HOUR_IN_SECONDS );
-									$mrkv_novapay_data = false;
-								} else {
-									set_transient( $mrkv_novapay_transient_key, $mrkv_novapay_data, 12 * HOUR_IN_SECONDS );
-								}
-							}
-						}
-
-						$mrkv_novapay_plugins = ( is_array( $mrkv_novapay_data ) && isset( $mrkv_novapay_data['plugins'] ) ) ? $mrkv_novapay_data['plugins'] : [];
-
-						if(!empty($mrkv_novapay_plugins))
-						{
-							?>
-								<ul style="list-style: disc;padding-left: 17px;">
-									<?php
-										foreach($mrkv_novapay_plugins as $plugin_slug => $plugin_data)
-										{
-											if($plugin_slug == 'morkva-novapay'){ continue; }
-											?>
-												<li>
-													<a style="margin-bottom:5px;" href="<?php echo $plugin_data['url'] ?? ''; ?>?utm_source=plugin&utm_medium=sidebar&utm_campaign=novapay_free" target="_blank" class="plugin_line"><?php echo $plugin_data['label'] ?? ''; ?></a>
-													<span>- 
-													<?php 
-														$current_desc = (strpos(get_user_locale(), 'uk') === 0) 
-															? ($plugin_data['description'] ?? '') 
-															: ($plugin_data['description_en'] ?? '');
-															
-														echo $current_desc; 
-													?>
-													</span>
-												</li>
-											<?php
-										}
-									?>
-								</ul>
-							<?php
-						}
-					?>
-				</div>
+		// The method description is a marketing line kept for the payments list, not repeated here.
+		MRKV_NOVAPAY_SIDEBAR::header( $this->get_method_title() );
+		?>
+		<div class="mrkv-novapay-settings">
+			<div class="mrkv-novapay-settings__main">
+				<table class="form-table">
+					<?php $this->generate_settings_html(); ?>
+				</table>
+				<?php $this->help_box(); ?>
 			</div>
-        </div>
-        <?php
-    }
+
+			<?php MRKV_NOVAPAY_SIDEBAR::render(); ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Under the settings: postback URL, test mode, log — what the shop may need to know or ask for.
+	 */
+	private function help_box() {
+		?>
+		<div class="mrkv-novapay-help">
+			<h3><?php esc_html_e( 'Postback URL', 'morkva-novapay' ); ?></h3>
+			<p><code class="mrkv-novapay-callback-url"><?php echo esc_html( Mrkv_NP_Postback::endpoint_url() ); ?></code></p>
+			<p class="description"><?php esc_html_e( 'The plugin sends this address with every payment (callback_url), and NovaPay reports payment results to it. If NovaPay asks for a callback address for your merchant, give them this one. It must stay reachable: not blocked by a firewall or a maintenance mode.', 'morkva-novapay' ); ?></p>
+
+			<h3><?php esc_html_e( 'Test mode', 'morkva-novapay' ); ?></h3>
+			<p class="description"><?php esc_html_e( 'With "Test mode" on, payments go to the NovaPay test environment (api-qecom.novapay.ua): no money is charged. NovaPay gives the test merchant ID, keys and cards in its API documentation, section "Testing data". Turn test mode off and enter the keys of your merchant before accepting real payments.', 'morkva-novapay' ); ?></p>
+
+			<h3><?php esc_html_e( 'Log', 'morkva-novapay' ); ?></h3>
+			<p class="description"><?php esc_html_e( 'Errors are always written to WooCommerce → Status → Logs, source "morkva-novapay". With "Debug log" on, every request to NovaPay and every postback are written there too. The private key is never written.', 'morkva-novapay' ); ?></p>
+		</div>
+		<?php
+	}
 
     function morkva_novapay_gateway_icon( $icon, $id ) 
     {
@@ -291,15 +192,6 @@ class Mrkv_NovaPay_Gateway extends WC_Payment_Gateway {
 				'description'       => __( 'How long the customer waits on the NovaPay confirmation page before being redirected back to the order-received page. 0 = instant. Lower values give better analytics attribution (purchase event fires sooner).', 'morkva-novapay' ),
 				'default'           => '3',
 				'custom_attributes' => [ 'min' => '0', 'max' => '60', 'step' => '1' ],
-			],
-			'webhook_url' => [
-				'title'       => __( 'Postback URL', 'morkva-novapay' ),
-				'type'        => 'title',
-				'description' => sprintf(
-					/* translators: %s — postback endpoint URL */
-					__( 'Set this URL in your NovaPay merchant cabinet as the callback endpoint: <code>%s</code>', 'morkva-novapay' ),
-					esc_url( Mrkv_NP_Postback::endpoint_url() )
-				),
 			],
 			'novapay_image_type_black' => array(
                 'title' => __( 'Image style', 'morkva-novapay' ),

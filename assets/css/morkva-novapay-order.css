@@ -1,0 +1,44 @@
+/* Order screen: morkva mark at the right of the NovaPay box title, before the box arrows. */
+#mrkv_novapay_order_meta .hndle::after {
+	content: "";
+	flex: none;
+	width: 44px;
+	height: 16px;
+	margin: 0 4px 0 auto;
+	background: url(../images/morkva-mark.svg) no-repeat right center / contain;
+}
+
+#mrkv_novapay_order_meta .mrkv-novapay-box__details {
+	border: 0;
+}
+
+#mrkv_novapay_order_meta .mrkv-novapay-box__details th,
+#mrkv_novapay_order_meta .mrkv-novapay-box__details td {
+	padding: 4px 6px;
+}
+
+#mrkv_novapay_order_meta .mrkv-novapay-box__details td {
+	word-break: break-all;
+}
+
+.mrkv-novapay-box__receipt {
+	margin: 12px 0 0;
+}
+
+/* The status button under the details table: as much space above it as under it. */
+#mrkv_novapay_order_meta .mrkv-novapay-box__details + .mrkv-novapay-status,
+#mrkv_novapay_order_meta .mrkv-novapay-box__receipt + .mrkv-novapay-status {
+	margin-top: 12px;
+}
+
+.mrkv-novapay-status__result {
+	margin: 6px 0 0;
+}
+
+.mrkv-novapay-status__result:empty {
+	display: none;
+}
+
+.mrkv-novapay-status__result.is-error {
+	color: #d63638;
+}
