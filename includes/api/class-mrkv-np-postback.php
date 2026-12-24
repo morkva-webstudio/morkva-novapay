@@ -79,7 +79,43 @@ class Mrkv_NP_Postback {
 		exit;
 	}
 
+	/**
+	 * Brings a get-status answer to the postback shape: get-status names the same details
+	 * rrn / approval_code / pan / card_type at the top level, the postback — RRN / APPROVAL /
+	 * card_details{}. Postback fields, when present, are kept as they are.
+	 */
+	public static function normalize( array $data ): array {
+		$aliases = [
+			'rrn'           => 'RRN',
+			'approval_code' => 'APPROVAL',
+		];
+		foreach ( $aliases as $from => $to ) {
+			if ( ! isset( $data[ $to ] ) && isset( $data[ $from ] ) ) {
+				$data[ $to ] = $data[ $from ];
+			}
+		}
+
+		if ( ! isset( $data['card_details'] ) ) {
+			$card = array_filter( [
+				'pan'       => $data['pan'] ?? null,
+				'card_type' => $data['card_type'] ?? null,
+			], static function ( $value ) {
+				return null !== $value && '' !== $value;
+			} );
+			if ( $card ) {
+				$data['card_details'] = $card;
+			}
+		}
+
+		if ( ! isset( $data['external_id'] ) && ! isset( $data['payments'] ) && isset( $data['operations'][0]['external_id'] ) ) {
+			$data['external_id'] = $data['operations'][0]['external_id'];
+		}
+
+		return $data;
+	}
+
 	public static function apply_data( WC_Order $order, array $data ): bool {
+		$data   = self::normalize( $data );
 		$status = (string) ( $data['status'] ?? '' );
 		if ( '' === $status ) {
 			return false;
