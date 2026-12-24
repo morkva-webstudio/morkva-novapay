@@ -135,6 +135,11 @@ class Mrkv_NP_Client {
 			if ( ! empty( $data['message'] ) ) {
 				return (string) $data['message'];
 			}
+			// Processing errors: {"type":"processing","error":"…","code":"SessionNotFoundError"}.
+			if ( ! empty( $data['error'] ) && is_string( $data['error'] ) ) {
+				$code = (string) ( $data['code'] ?? '' );
+				return '' !== $code ? "{$data['error']} ({$code})" : $data['error'];
+			}
 		}
 		return '' !== $raw ? $raw : "HTTP {$code}";
 	}
