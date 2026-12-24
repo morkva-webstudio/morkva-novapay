@@ -2,351 +2,484 @@
 # This file is distributed under the same license as the Plugins - morkva NovaPay - Stable (latest release) package.
 msgid ""
 msgstr ""
+"Project-Id-Version: Plugins - morkva NovaPay - Stable (latest release)\n"
+"Report-Msgid-Bugs-To: support@morkva.co.ua\n"
+"POT-Creation-Date: 2026-12-24 09:58+0200\n"
 "PO-Revision-Date: 2026-09-29 07:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: Українська\n"
+"Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % "
-"10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
 "X-Generator: Loco https://localise.biz/\n"
-"Language: uk\n"
-"Project-Id-Version: Plugins - morkva NovaPay - Stable (latest release)\n"
-"Language-Team: Українська\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 07:21+0000\n"
-"Last-Translator: \n"
 "X-Loco-Version: 2.8.8; wp-7.1.2; php-8.4.24\n"
 "X-Loco-Fallback: uk\n"
 "X-Loco-Template: ../../languages/plugins/morkva-novapay-uk.po\n"
-"X-Loco-Template-Mode: PO,JSON"
+"X-Loco-Template-Mode: PO,JSON\n"
 
-#: includes/class-morkva-novapay-gateway.php:94
-msgid "All our plugins are cross-compatible"
-msgstr "Всі наші плагіни сумісні між собою"
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-novapay-sidebar.php:38
+msgid "Return to payments"
+msgstr "Повернутися до платежів"
 
-#: includes/admin/class-mrkv-np-order-meta-box.php:61
-msgid "Approval"
-msgstr "Підтвердження"
-
-#: includes/class-morkva-novapay-gateway.php:289
-msgid "Auto-redirect delay (seconds)"
-msgstr "Затримка авторедіректу (сек)"
-
-#: includes/admin/class-mrkv-np-order-meta-box.php:65
-msgid "Card"
-msgstr "Картка"
-
-#: includes/admin/class-mrkv-np-order-meta-box.php:68
-msgid "Card country"
-msgstr "Країна картки"
-
-#: includes/admin/class-mrkv-np-order-meta-box.php:82
-msgid "Card details"
-msgstr "Картка"
-
-#: includes/admin/class-mrkv-np-order-meta-box.php:66
-msgid "Card type"
-msgstr "Тип карти"
-
-#: includes/class-morkva-novapay-gateway.php:81
-msgid "Contact us via the widget on our website, or check out"
-msgstr "Напишіть нам через віджет на сайті, або перегляньте"
-
-#: includes/class-morkva-novapay-gateway.php:335
-msgid "Custom logo url"
-msgstr "Власна URL-адреса логотипу"
-
-#: includes/class-morkva-novapay-gateway.php:342
-msgid "Debug log"
-msgstr "Журнал налагодження"
-
-#: includes/class-morkva-novapay-gateway.php:256
-msgid "Description"
-msgstr "Опис"
-
-#: includes/class-morkva-novapay-gateway.php:258
-msgid "Description shown to the customer at checkout."
-msgstr "Опис які бачать покупці на сайті."
-
-#: includes/class-morkva-novapay-gateway.php:88
-msgid "Documentation"
-msgstr "Документація"
-
-#: includes/class-morkva-novapay-gateway.php:81
-msgid "documentation"
-msgstr "документація"
-
-#: includes/class-morkva-novapay-gateway.php:243
-msgid "Enable / Disable"
-msgstr "Увімкнути / Вимкнути"
-
-#: includes/class-morkva-novapay-gateway.php:245
-msgid "Enable NovaPay"
-msgstr "Увімкнути NovaPay"
-
-#: includes/class-morkva-novapay-gateway.php:264
-msgid "Enable sandbox (test) environment"
-msgstr "Увімкнути тестове середовище"
-
-#: includes/class-morkva-novapay-gateway.php:338
-msgid "Enter full url to image"
-msgstr "Введіть повне посилання на зображення"
-
-#: includes/class-morkva-novapay-gateway.php:313
-msgid "For black background"
-msgstr "Для темного фону"
-
-#: includes/class-morkva-novapay-gateway.php:307
-msgid "For white background"
-msgstr "Для білого фону"
-
-#: includes/class-morkva-novapay-gateway.php:85
-msgid "Go to the website"
-msgstr "Перейти на сайт"
-
-#: includes/class-morkva-novapay-gateway.php:329
-msgid "Hide logo"
-msgstr "Приховати логотип"
-
-#: includes/class-morkva-novapay-gateway.php:291
-msgid ""
-"How long the customer waits on the NovaPay confirmation page before being "
-"redirected back to the order-received page. 0 = instant. Lower values give "
-"better analytics attribution (purchase event fires sooner)."
-msgstr ""
-"Скільки часу покупець знаходиться на сторінці підтвердження оплати NovaPay "
-"перед тим, як бути перенаправленим на сторінку подяки вашого сайту. 0 = "
-"миттєво. Чим менше тим краще (подія покупки відпрацює швидше)."
-
-#. Author URI of the plugin
-msgid "https://morkva.co.ua"
-msgstr "https://morkva.co.ua"
-
-#: includes/class-morkva-novapay-gateway.php:331
-msgid ""
-"If checked, Novapay logo or custom logo will not be displayed by the payment "
-"method title"
-msgstr ""
-"Якщо галочка встановлена, логотип Novapay або користувацький логотип не буде "
-"відображатися в назві способу оплати"
-
-#: includes/class-morkva-novapay-gateway.php:323
-msgid "Image height(px)"
-msgstr "Висота зображення(px)"
-
-#: includes/class-morkva-novapay-gateway.php:305
-msgid "Image style"
-msgstr "Стиль зображення"
-
-#: includes/class-morkva-novapay-gateway.php:79
-msgid "Isn’t good enough for a 5"
-msgstr "Не “тягне” на 5"
-
-#: includes/admin/class-mrkv-np-order-meta-box.php:67
-msgid "Issuer bank"
-msgstr "Банк-емітент"
-
-#: includes/class-morkva-novapay-gateway.php:71
-msgid "Leave"
-msgstr "Залишити"
-
-#: includes/class-morkva-novapay-gateway.php:60
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-novapay-sidebar.php:55
 msgid "Like this plugin?"
 msgstr "Сподобався плагін?"
 
-#: includes/class-morkva-novapay-gateway.php:344
-msgid ""
-"Log API requests and postbacks to WooCommerce → Status → Logs (source: "
-"morkva-novapay)."
-msgstr ""
-"Логує запити та постбеки до WooCommerce → Статус → Журнали (джерело: morkva-"
-"novapay)."
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-novapay-sidebar.php:57
+msgid "Support our efforts with a 5-star review at"
+msgstr "Підтримайте нас оцінкою 5 зірок на"
 
-#: includes/class-morkva-novapay-gateway.php:269
-msgid "Merchant ID"
-msgstr "Merchant ID"
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-novapay-sidebar.php:61
+msgid "Leave a review"
+msgstr "Залишити відгук"
 
-#: includes/class-morkva-novapay-gateway.php:275
-msgid "Merchant private key (PEM)"
-msgstr "Приватний ключ мерчанта (PEM)"
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-novapay-sidebar.php:64
+msgid "Not good enough for 5 stars? Contact us via the widget on our website, or check the documentation."
+msgstr "Не дотягуємо до 5 зірок? Напишіть нам через віджет на сайті або загляньте в документацію."
 
-#. Author of the plugin
-msgid "morkva"
-msgstr "morkva"
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-novapay-sidebar.php:66
+msgid "Visit site"
+msgstr "Перейти на сайт"
 
-#. Name of the plugin
-#: includes/admin/class-mrkv-np-order-meta-box.php:39
-msgid "morkva Payment Gateway for NovaPay"
-msgstr "morkva Payment Gateway for NovaPay"
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-novapay-sidebar.php:67
+msgid "Documentation"
+msgstr "Документація"
 
-#: includes/admin/class-mrkv-np-order-meta-box.php:73
-msgid "No NovaPay data yet. Waiting for postback."
-msgstr "Немає даних від NovaPay. Очікуємо postback."
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-novapay-sidebar.php:95
+msgid "Other free plugins"
+msgstr "Інші безкоштовні плагіни"
 
-#: includes/class-morkva-novapay-gateway.php:252
-msgid "NovaPay"
-msgstr "NovaPay"
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-novapay-sidebar.php:96
+msgid "All our plugins are cross-compatible"
+msgstr "Всі наші плагіни сумісні між собою"
 
-#. %s: error message returned by NovaPay API
-#: includes/class-morkva-novapay-gateway.php:432
-#, php-format
-msgid "NovaPay payment error: %s"
-msgstr "NovaPay помилка платежу: %s"
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:35
+msgid "You are not allowed to do this."
+msgstr "У вас немає прав на цю дію."
 
-#. Description of the plugin
-msgid "NovaPay payment gateway for WooCommerce."
-msgstr "Інтеграція з платіжним сервісом NovaPay для WooCommerce."
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:41
+msgid "This order has no NovaPay payment."
+msgstr "У цьому замовленні немає оплати NovaPay."
 
-#: includes/class-morkva-novapay-gateway.php:11
-msgid "NovaPay payment gateway integration for WooCommerce."
-msgstr "Інтеграція з платіжним сервісом NovaPay для WooCommerce."
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:46
+msgid "NovaPay did not answer. Details are in the log."
+msgstr "NovaPay не відповів. Подробиці — в журналі."
 
-#: includes/class-morkva-novapay-gateway.php:282
-msgid "NovaPay public key (PEM)"
-msgstr "Публічний ключ NovaPay (PEM)"
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:66
+msgid "Check payment status"
+msgstr "Перевірити статус оплати"
 
-#: includes/class-morkva-novapay-gateway.php:284
-msgid "NovaPay public key, used to verify postback signatures."
-msgstr ""
-"Публічний ключ NovaPay, який використовується для підтвердження postback-"
-"підписів."
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:114
+msgid "Checking…"
+msgstr "Перевіряємо…"
 
-#: includes/class-morkva-novapay-gateway.php:376
-msgid ""
-"NovaPay requires a valid Ukrainian mobile phone (e.g. +380XXXXXXXXX). Please "
-"update your contact phone and try again."
-msgstr ""
-"NovaPay вимагає валідний український номер телефону (напр. +380XXXXXXXXX). "
-"Виправіть, будь ласка, та спробуйте ще раз."
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:145
+msgid "Created"
+msgstr "Створено"
 
-#. %s: NovaPay session status code
-#: includes/api/class-mrkv-np-postback.php:192
-#, php-format
-msgid "NovaPay status update: %s"
-msgstr "Оновлення статусу NovaPay: %s"
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:146
+msgid "Processing"
+msgstr "Обробляється"
 
-#: includes/api/class-mrkv-np-postback.php:174
-msgid "NovaPay: funds held, awaiting capture."
-msgstr "NovaPay: funds held, awaiting capture."
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:147
+msgid "Funds held"
+msgstr "Кошти заблоковано (холд)"
 
-#. %s: payment method (card, wallet, apple_pay, google_pay)
-#: includes/api/class-mrkv-np-postback.php:168
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:148
+msgid "Hold confirmed"
+msgstr "Холд підтверджено"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:149
+msgid "Completing the hold"
+msgstr "Завершення холду"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:150
+msgid "Paid"
+msgstr "Оплачено"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:151
+msgid "Failed"
+msgstr "Невдала"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:152
+msgid "Cancelling"
+msgstr "Скасовується"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:153
+msgid "Cancelled or refunded"
+msgstr "Скасовано або повернено"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:154
+msgid "Expired"
+msgstr "Термін минув"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:157
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:169
+msgid "Card"
+msgstr "Картка"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:160
+msgid "NovaPay wallet"
+msgstr "Гаманець NovaPay"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:167
+msgid "NovaPay status"
+msgstr "Статус NovaPay"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:168
+msgid "Paid with"
+msgstr "Спосіб оплати"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:170
+msgid "Card type"
+msgstr "Тип карти"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:171
+msgid "Issuer bank"
+msgstr "Банк-емітент"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:172
+msgid "Card country"
+msgstr "Країна картки"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:173
+msgid "Approval code"
+msgstr "Код авторизації"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:175
+msgid "Terminal"
+msgstr "Термінал"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:176
+msgid "Processing result"
+msgstr "Результат обробки"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:177
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:192
+msgid "Session ID"
+msgstr "ID сесії"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:193
+msgid "Payment details appear here once NovaPay confirms the payment."
+msgstr "Деталі оплати з'являться тут, щойно NovaPay підтвердить оплату."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/admin/class-mrkv-np-order-meta-box.php:206
+msgid "NovaPay receipt (PDF)"
+msgstr "Квитанція NovaPay (PDF)"
+
+#. translators: %s: payment method (card, wallet, apple_pay, google_pay)
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/api/class-mrkv-np-postback.php:230
 #, php-format
 msgid "NovaPay: payment completed (%s)."
 msgstr "NovaPay: платіж виконано (%s)."
 
-#: includes/api/class-mrkv-np-postback.php:178
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/api/class-mrkv-np-postback.php:236
+msgid "NovaPay: funds held, awaiting capture."
+msgstr "NovaPay: funds held, awaiting capture."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/api/class-mrkv-np-postback.php:240
 msgid "NovaPay: payment failed."
 msgstr "NovaPay: payment failed."
 
-#: includes/api/class-mrkv-np-postback.php:186
-msgid "NovaPay: session expired."
-msgstr "NovaPay: session expired."
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/api/class-mrkv-np-postback.php:246
+msgid "NovaPay: refund confirmed."
+msgstr "NovaPay: повернення підтверджено."
 
-#: includes/api/class-mrkv-np-postback.php:182
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/api/class-mrkv-np-postback.php:249
 msgid "NovaPay: session voided."
 msgstr "NovaPay: session voided."
 
-#: includes/class-morkva-novapay-gateway.php:319
-msgid "Only icon"
-msgstr ""
-"Лише іконка\n"
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/api/class-mrkv-np-postback.php:253
+msgid "NovaPay: session expired."
+msgstr "NovaPay: session expired."
 
-#: includes/class-morkva-novapay-gateway.php:353
-#: includes/admin/class-mrkv-np-order-meta-box.php:50
-msgid "Order not found."
-msgstr "Замовлення не знайдено."
+#. translators: %s: NovaPay session status code
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/api/class-mrkv-np-postback.php:259
+#, php-format
+msgid "NovaPay status update: %s"
+msgstr "Оновлення статусу NovaPay: %s"
 
-#: includes/class-morkva-novapay-gateway.php:93
-msgid "Other free plugins"
-msgstr "Інші безкоштовні плагіни"
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:11
+msgid "NovaPay payment gateway integration for WooCommerce."
+msgstr "Інтеграція з платіжним сервісом NovaPay для WooCommerce."
 
-#: includes/class-morkva-novapay-gateway.php:259
-msgid ""
-"Pay securely with NovaPay. You will be redirected to NovaPay to complete the "
-"payment."
-msgstr ""
-"Платіть безпечно з NovaPay. Для завершення покупки вас перенаправить на "
-"сторінку оплати NovaPay."
-
-#: includes/admin/class-mrkv-np-order-meta-box.php:57
-msgid "Payment type"
-msgstr "Тип платежу"
-
-#: includes/class-morkva-novapay-gateway.php:296
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:50
 msgid "Postback URL"
 msgstr "Postback URL"
 
-#: includes/admin/class-mrkv-np-order-meta-box.php:59
-msgid "Processing result"
-msgstr "Результат обробки"
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:52
+msgid "The plugin sends this address with every payment (callback_url), and NovaPay reports payment results to it. If NovaPay asks for a callback address for your merchant, give them this one. It must stay reachable: not blocked by a firewall or a maintenance mode."
+msgstr "Плагін передає цю адресу з кожним платежем (callback_url), і на неї NovaPay повідомляє результат оплати. Якщо NovaPay попросить адресу для колбеків вашого мерчанта — дайте цю. Вона має бути доступною: не заблокованою файрволом чи режимом обслуговування."
 
-#: includes/class-morkva-novapay-gateway.php:68
-msgid "review at"
-msgstr "відгуком на"
-
-#: includes/admin/class-mrkv-np-order-meta-box.php:60
-msgid "RRN"
-msgstr "RRN"
-
-#: includes/class-morkva-novapay-gateway.php:277
-msgid ""
-"RSA private key issued for your merchant account. Used to sign API requests "
-"(header x-sign)."
-msgstr ""
-"Приватний RSA ключ вашого мерчанта. Використовується для підпису запитів до "
-"АРІ(header x-sign)."
-
-#: includes/admin/class-mrkv-np-order-meta-box.php:55
-msgid "Session ID"
-msgstr "ID сесії"
-
-#. %s — postback endpoint URL
-#: includes/class-morkva-novapay-gateway.php:300
-#, php-format
-msgid ""
-"Set this URL in your NovaPay merchant cabinet as the callback endpoint: "
-"<code>%s</code>"
-msgstr ""
-"Встановіть цей URL у вашому кабінеті NovaPay як callback endpoint (за "
-"потреби): <code>%s</code>"
-
-#: includes/class-morkva-novapay-gateway.php:459
-msgid "Shipping"
-msgstr "Доставка"
-
-#: includes/admin/class-mrkv-np-order-meta-box.php:56
-msgid "Status"
-msgstr "Статус"
-
-#: includes/class-morkva-novapay-gateway.php:62
-msgid "Support our efforts with a"
-msgstr "Підтримайте наші зусилля"
-
-#: includes/admin/class-mrkv-np-order-meta-box.php:58
-msgid "Terminal"
-msgstr "Термінал"
-
-#: includes/class-morkva-novapay-gateway.php:271
-msgid "Test environment uses merchant_id = 2."
-msgstr "Тестове середовище використовує merchant_id = 2."
-
-#: includes/class-morkva-novapay-gateway.php:262
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:54
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:221
 msgid "Test mode"
 msgstr "Тестовий режим"
 
-#: includes/class-morkva-novapay-gateway.php:249
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:55
+msgid "With \"Test mode\" on, payments go to the NovaPay test environment (api-qecom.novapay.ua): no money is charged. NovaPay gives the test merchant ID, keys and cards in its API documentation, section \"Testing data\". Turn test mode off and enter the keys of your merchant before accepting real payments."
+msgstr "З увімкненим «Тестовим режимом» платежі йдуть у тестове середовище NovaPay (api-qecom.novapay.ua): гроші не списуються. Тестовий Merchant ID, ключі й картки NovaPay дає в документації API, розділ «Тестові дані». Перед прийманням справжніх оплат вимкніть тестовий режим і введіть ключі свого мерчанта."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:57
+msgid "Log"
+msgstr "Журнал"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:58
+msgid "Errors are always written to WooCommerce → Status → Logs, source \"morkva-novapay\". With \"Debug log\" on, every request to NovaPay and every postback are written there too. The private key is never written."
+msgstr "Помилки завжди пишуться в WooCommerce → Стан → Журнали, джерело «morkva-novapay». З увімкненим «Журналом налагодження» туди ж пишуться всі запити до NovaPay і всі postback. Приватний ключ не пишеться ніколи."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:202
+msgid "Enable / Disable"
+msgstr "Увімкнути / Вимкнути"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:204
+msgid "Enable NovaPay"
+msgstr "Увімкнути NovaPay"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:208
 msgid "Title"
 msgstr "Заголовок"
 
-#: includes/class-morkva-novapay-gateway.php:251
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:210
 msgid "Title shown to the customer at checkout."
 msgstr "Назва яку бачать покупці на сторінці оформлення."
 
-#: includes/class-morkva-novapay-gateway.php:265
-msgid ""
-"When enabled, requests are sent to https://api-qecom.novapay.ua. When "
-"disabled — to the production host https://api-ecom.novapay.ua."
-msgstr ""
-"Коли увімкнено, запити відправляються до тестового сервера https://api-qecom."
-"novapay.ua. Коли вимкнено — на \"прод\" https://api-ecom.novapay.ua."
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:211
+msgid "NovaPay"
+msgstr "NovaPay"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:215
+msgid "Description"
+msgstr "Опис"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:217
+msgid "Description shown to the customer at checkout."
+msgstr "Опис які бачать покупці на сайті."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:218
+msgid "Pay securely with NovaPay. You will be redirected to NovaPay to complete the payment."
+msgstr "Платіть безпечно з NovaPay. Для завершення покупки вас перенаправить на сторінку оплати NovaPay."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:223
+msgid "Enable sandbox (test) environment"
+msgstr "Увімкнути тестове середовище"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:224
+msgid "When enabled, requests are sent to https://api-qecom.novapay.ua. When disabled — to the production host https://api-ecom.novapay.ua."
+msgstr "Коли увімкнено, запити відправляються до тестового сервера https://api-qecom.novapay.ua. Коли вимкнено — на \"прод\" https://api-ecom.novapay.ua."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:228
+msgid "Merchant ID"
+msgstr "Merchant ID"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:230
+msgid "Test environment uses merchant_id = 2."
+msgstr "Тестове середовище використовує merchant_id = 2."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:234
+msgid "Merchant private key (PEM)"
+msgstr "Приватний ключ мерчанта (PEM)"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:236
+msgid "RSA private key issued for your merchant account. Used to sign API requests (header x-sign)."
+msgstr "Приватний RSA ключ вашого мерчанта. Використовується для підпису запитів до АРІ(header x-sign)."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:241
+msgid "NovaPay public key (PEM)"
+msgstr "Публічний ключ NovaPay (PEM)"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:243
+msgid "NovaPay public key, used to verify postback signatures."
+msgstr "Публічний ключ NovaPay, який використовується для підтвердження postback-підписів."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:248
+msgid "Auto-redirect delay (seconds)"
+msgstr "Затримка авторедіректу (сек)"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:250
+msgid "How long the customer waits on the NovaPay confirmation page before being redirected back to the order-received page. 0 = instant. Lower values give better analytics attribution (purchase event fires sooner)."
+msgstr "Скільки часу покупець знаходиться на сторінці підтвердження оплати NovaPay перед тим, як бути перенаправленим на сторінку подяки вашого сайту. 0 = миттєво. Чим менше тим краще (подія покупки відпрацює швидше)."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:255
+msgid "Logo Settings"
+msgstr "Налаштування логотипа"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:257
+msgid "Configure the display of the payment method logo on the checkout page"
+msgstr "Як показувати логотип способу оплати на сторінці оформлення замовлення"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:260
+msgid "Logo at checkout"
+msgstr "Логотип на чекауті"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:263
+msgid "No logo"
+msgstr "Без логотипа"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:264
+msgid "For a light background"
+msgstr "Для світлого фону"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:265
+msgid "For a dark background"
+msgstr "Для темного фону"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:266
+msgid "Icon only"
+msgstr "Лише значок"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:268
+msgid "Shown next to the payment method name."
+msgstr "Показується поруч із назвою способу оплати."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:274
+msgid "Logo height, px"
+msgstr "Висота логотипа, px"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:282
+msgid "Custom logo url"
+msgstr "Власна URL-адреса логотипу"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:285
+msgid "Full URL of your own image: shown instead of the NovaPay logo chosen above."
+msgstr "Повна адреса вашого зображення: показується замість логотипа NovaPay, вибраного вище."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:289
+msgid "Debug log"
+msgstr "Журнал налагодження"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:291
+msgid "Log API requests and postbacks to WooCommerce → Status → Logs (source: morkva-novapay)."
+msgstr "Логує запити та постбеки до WooCommerce → Статус → Журнали (джерело: morkva-novapay)."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:300
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:407
+msgid "Order not found."
+msgstr "Замовлення не знайдено."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:323
+msgid "NovaPay requires a valid Ukrainian mobile phone (e.g. +380XXXXXXXXX). Please update your contact phone and try again."
+msgstr "NovaPay вимагає валідний український номер телефону (напр. +380XXXXXXXXX). Виправіть, будь ласка, та спробуйте ще раз."
+
+#. translators: %s: error message returned by NovaPay API
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:385
+#, php-format
+msgid "NovaPay payment error: %s"
+msgstr "NovaPay помилка платежу: %s"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:413
+msgid "This order has no NovaPay payment to refund."
+msgstr "У цьому замовленні немає оплати NovaPay, яку можна повернути."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:428
+msgid "NovaPay did not give the payment operation for a partial refund."
+msgstr "NovaPay не повернув операцію платежу для часткового повернення."
+
+#. translators: %s: error message returned by NovaPay API
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:443
+#, php-format
+msgid "NovaPay refused the refund: %s"
+msgstr "NovaPay відхилив повернення: %s"
+
+#. translators: 1: refunded amount, 2: "full" or "partial"
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:451
+#, php-format
+msgid "NovaPay: refund of %1$s sent (%2$s)."
+msgstr "NovaPay: повернення %1$s надіслано (%2$s)."
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:453
+msgid "full"
+msgstr "повне"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:453
+msgid "partial"
+msgstr "часткове"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/includes/class-morkva-novapay-gateway.php:496
+msgid "Shipping"
+msgstr "Доставка"
+
+#: /Users/ihorkit/Documents/projects/plugins/morkva-novapay/morkva-novapay.php:42
+msgid "Settings"
+msgstr "Налаштування"
+
+#~ msgid "Approval"
+#~ msgstr "Підтвердження"
+
+#~ msgid "Card details"
+#~ msgstr "Картка"
+
+#~ msgid "Contact us via the widget on our website, or check out"
+#~ msgstr "Напишіть нам через віджет на сайті, або перегляньте"
+
+#~ msgid "documentation"
+#~ msgstr "документація"
+
+#~ msgid "Enter full url to image"
+#~ msgstr "Введіть повне посилання на зображення"
+
+#~ msgid "For black background"
+#~ msgstr "Для темного фону"
+
+#~ msgid "For white background"
+#~ msgstr "Для білого фону"
+
+#~ msgid "Go to the website"
+#~ msgstr "Перейти на сайт"
+
+#~ msgid "Hide logo"
+#~ msgstr "Приховати логотип"
+
+#~ msgid "https://morkva.co.ua"
+#~ msgstr "https://morkva.co.ua"
+
+#~ msgid "If checked, Novapay logo or custom logo will not be displayed by the payment method title"
+#~ msgstr "Якщо галочка встановлена, логотип Novapay або користувацький логотип не буде відображатися в назві способу оплати"
+
+#~ msgid "Image height(px)"
+#~ msgstr "Висота зображення(px)"
+
+#~ msgid "Image style"
+#~ msgstr "Стиль зображення"
+
+#~ msgid "Isn’t good enough for a 5"
+#~ msgstr "Не “тягне” на 5"
+
+#~ msgid "Leave"
+#~ msgstr "Залишити"
+
+#~ msgid "morkva"
+#~ msgstr "morkva"
+
+#~ msgid "morkva Payment Gateway for NovaPay"
+#~ msgstr "morkva Payment Gateway for NovaPay"
+
+#~ msgid "No NovaPay data yet. Waiting for postback."
+#~ msgstr "Немає даних від NovaPay. Очікуємо postback."
+
+#~ msgid "NovaPay payment gateway for WooCommerce."
+#~ msgstr "Інтеграція з платіжним сервісом NovaPay для WooCommerce."
+
+#~ msgid "Only icon"
+#~ msgstr "Лише іконка\n"
+
+#~ msgid "Payment type"
+#~ msgstr "Тип платежу"
+
+#~ msgid "review at"
+#~ msgstr "відгуком на"
+
+#~ msgid "RRN"
+#~ msgstr "RRN"
+
+#, php-format
+#~ msgid "Set this URL in your NovaPay merchant cabinet as the callback endpoint: <code>%s</code>"
+#~ msgstr "Встановіть цей URL у вашому кабінеті NovaPay як callback endpoint (за потреби): <code>%s</code>"
+
+#~ msgid "Status"
+#~ msgstr "Статус"
+
+#~ msgid "Support our efforts with a"
+#~ msgstr "Підтримайте наші зусилля"

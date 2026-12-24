@@ -3,11 +3,11 @@ Contributors: bandido, dpmine
 Tags: woocommerce, novapay
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.4
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-NovaPay payment gateway for WooCommerce. Supports HPOS, Block Checkout, postback verification, and a hardened thank-you sync.
+NovaPay payment gateway for WooCommerce: card, Apple Pay and Google Pay, refunds from the order screen, HPOS and Block Checkout.
 
 == Description ==
 
@@ -20,8 +20,11 @@ morkva Payment Gateway for NovaPay integrates the NovaPay Internet Acquiring API
 * Sandbox and production environments — toggle from a single checkbox
 * Status sync fallback on the order-received page — protects against missed or delayed postbacks
 * Auto-redirect from NovaPay back to the shop with configurable delay (default 3s) for cleaner analytics attribution
-* Order status mapping: `paid` → processing/completed, `holded` → on-hold, `failed` → failed, `voided` / `expired` → cancelled
-* Order meta box on the order edit screen showing: session ID, terminal, processing result, RRN, approval code, masked card PAN, card type, issuer bank
+* Refunds from the order screen — full or partial (partial refunds: from 30 minutes to 30 days after the payment, if NovaPay allows them for your account)
+* Order status mapping: `paid` → processing/completed, `holded` → on-hold, `failed` → failed, `voided` / `expired` → cancelled (a refunded order stays refunded)
+* NovaPay box on the order screen: payment status, card, RRN, approval code, terminal and a link to the NovaPay receipt
+* "Check payment status" button for unpaid orders — asks NovaPay and updates the order
+* NovaPay logo at checkout: light, dark or icon, with adjustable height; shown on the block checkout too
 * Card, NovaPay wallet, Apple Pay and Google Pay supported through NovaPay's hosted checkout
 * Phone normalization for Ukrainian numbers (`+380…`, `380…`, `80…`, `0…`, or 9-digit local)
 * Developer filters: `mrkv_novapay_client_phone`, `mrkv_novapay_api_base_url`
@@ -39,7 +42,7 @@ morkva Payment Gateway for NovaPay integrates the NovaPay Internet Acquiring API
 2. Activate the plugin through the **Plugins** screen.
 3. Go to **WooCommerce → Settings → Payments → NovaPay by morkva**.
 4. Enable the gateway, paste your Merchant ID, merchant private key (PEM) and the NovaPay public key (PEM).
-5. Copy the **Postback URL** shown in the settings and paste it into your NovaPay merchant cabinet as the callback endpoint.
+5. The **Postback URL** is shown under the settings. The plugin sends it with every payment, so nothing has to be set in the NovaPay merchant cabinet.
 6. (Optional) Enable **Test mode** while integrating with the sandbox environment.
 
 For more context see our [documentation page](https://docs.morkva.co.ua/uk/plugins/nalashtuvannia-plaghina-morkva-nova-pay).
@@ -57,12 +60,24 @@ Through your NovaPay merchant account. The sandbox environment credentials with 
 With Test mode on, API requests go to `https://api-qecom.novapay.ua` (sandbox). With it off, requests go to `https://api-ecom.novapay.ua` (production). If your assigned production host differs, override it via the `mrkv_novapay_api_base_url` filter.
 
 = Does the plugin support refunds? =
-Not in this release. Refunds are planned.
+Yes. Use the standard WooCommerce **Refund** button on the order. A full refund works right after the payment. A partial refund works from 30 minutes to 30 days after the payment, and only if NovaPay allows partial refunds for your account; after a partial refund a full one is no longer possible. If NovaPay declines a refund, the reason is shown and the refund is not saved.
 
 = What happens if the postback is delayed or lost? =
 On the order-received page the plugin queries NovaPay's `get-status` endpoint and updates the order accordingly, so the status is synced even when the server-to-server postback is delayed, blocked, or lost.
 
 == Changelog ==
+
+= 0.3.0 =
+* [fix] перевірка оплати на сторінці «Дякуємо» знову оновлює замовлення
+* [fix] показуємо зрозумілий текст помилки NovaPay замість JSON
+* [fix] скрипт блокового чекауту більше не читає дату файлу на кожній сторінці
+* [dev] додали повернення коштів через NovaPay
+* [dev] додали кнопку «Перевірити статус» для неоплаченого замовлення
+* [ui] оновили блок NovaPay на замовленні, додали квитанцію
+* [ui] додали вибір логотипа й висоти на чекауті, логотип на блоковому чекауті
+* [ui] оновили шапку й бічну панель налаштувань
+* [ux] додали довідку про postback URL, тестовий режим і журнал
+* [ux] додали посилання «Налаштування» на сторінці «Плагіни»
 
 = 0.2.4 =
 * [dev] перевірили сумісність з WordPress 7.2
