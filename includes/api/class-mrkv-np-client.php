@@ -41,12 +41,20 @@ class Mrkv_NP_Client {
 		return $this->post( '/v1/payment', $this->with_merchant( $data ) );
 	}
 
-	public function void_session( string $session_id ): array {
-		return $this->post( '/v1/void-session', $this->with_merchant( [ 'id' => $session_id ] ) );
+	/**
+	 * Cancels a hold or refunds a paid session: in full without $operations, in part with
+	 * [ [ 'id' => operation id, 'refund_amount' => '10.00' ] ].
+	 */
+	public function void_session( string $session_id, array $operations = [] ): array {
+		$payload = [ 'session_id' => $session_id ];
+		if ( $operations ) {
+			$payload['operations'] = $operations;
+		}
+		return $this->post( '/v1/void', $this->with_merchant( $payload ) );
 	}
 
 	public function complete_hold( string $session_id, ?float $amount = null ): array {
-		$payload = [ 'id' => $session_id ];
+		$payload = [ 'session_id' => $session_id ];
 		if ( null !== $amount ) {
 			$payload['amount'] = $amount;
 		}
@@ -54,15 +62,19 @@ class Mrkv_NP_Client {
 	}
 
 	public function expire_session( string $session_id ): array {
-		return $this->post( '/v1/expire-session', $this->with_merchant( [ 'id' => $session_id ] ) );
+		return $this->post( '/v1/expire', $this->with_merchant( [ 'session_id' => $session_id ] ) );
 	}
 
+	/**
+	 * Session status. NovaPay looks the session up by `session_id` only: with `id` it answers
+	 * 400 SessionNotFoundError (sandbox, 2026-12-24).
+	 */
 	public function get_status( string $session_id ): array {
-		return $this->post( '/v1/get-status', $this->with_merchant( [ 'id' => $session_id ] ) );
+		return $this->post( '/v1/get-status', $this->with_merchant( [ 'session_id' => $session_id ] ) );
 	}
 
 	public function print_express_waybill( string $session_id ): array {
-		return $this->post( '/v1/print-express-waybill', $this->with_merchant( [ 'id' => $session_id ] ) );
+		return $this->post( '/v1/print-express-waybill', $this->with_merchant( [ 'session_id' => $session_id ] ) );
 	}
 
 	private function with_merchant( array $data ): array {
