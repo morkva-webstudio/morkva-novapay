@@ -1,102 +1,211 @@
 <?php
+/**
+ * "NovaPay" box on the order screen: the payment details NovaPay sent and the receipt link. The
+ * NovaPay logo is in the order header (header_logo()), the morkva mark in the box title
+ * (assets/css/morkva-novapay-order.css).
+ *
+ * @package MorkvaNovaPay
+ */
+
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 class Mrkv_NP_Order_Meta_Box {
 
+	/** The id the box has had since 0.1: a position the admin dragged it to is kept. */
+	const BOX_ID = 'mrkv_novapay_order_meta';
+
 	public static function register(): void {
 		add_action( 'add_meta_boxes', [ __CLASS__, 'add' ], 30, 2 );
-		add_action('admin_enqueue_scripts', [__CLASS__, 'mrkv_novapay_styles_and_scripts']);
+		add_action( 'admin_enqueue_scripts', [ __CLASS__, 'mrkv_novapay_styles_and_scripts' ] );
+		add_action( 'woocommerce_admin_order_data_header_right', [ __CLASS__, 'header_logo' ] );
 	}
 
-	public static function mrkv_novapay_styles_and_scripts(){
+	public static function mrkv_novapay_styles_and_scripts() {
 		$section = filter_input( INPUT_GET, 'section', FILTER_DEFAULT );
-    
+
 		$allowed_sections = array( 'mrkv_novapay' );
-		
+
 		if ( in_array( $section, $allowed_sections, true ) ) {
-			wp_enqueue_style('admin-mrkv-novapay', plugin_dir_url(MRKV_NOVAPAY_FILE) . 'assets/css/morkva-novapay-admin.css', array(), MRKV_NOVAPAY_VERSION);
-			wp_enqueue_script('admin-mrkv-novapay', plugin_dir_url(MRKV_NOVAPAY_FILE) . 'assets/js/admin/admin-mrkv-novapay.js', array('jquery'), MRKV_NOVAPAY_VERSION, true);
+			wp_enqueue_style( 'admin-mrkv-novapay', plugin_dir_url( MRKV_NOVAPAY_FILE ) . 'assets/css/morkva-novapay-admin.css', array(), MRKV_NOVAPAY_VERSION );
+			wp_enqueue_script( 'admin-mrkv-novapay', plugin_dir_url( MRKV_NOVAPAY_FILE ) . 'assets/js/admin/admin-mrkv-novapay.js', array( 'jquery' ), MRKV_NOVAPAY_VERSION, true );
 		}
 	}
 
+	/**
+	 * Whether the box belongs on this order.
+	 *
+	 * @param mixed $order Order.
+	 */
+	public static function applies( $order ): bool {
+		return $order instanceof WC_Order && 'mrkv_novapay' === $order->get_payment_method();
+	}
+
 	public static function add( $screen_id, $post_or_order ): void {
-		$screens = self::screens();
-		if ( ! in_array( $screen_id, $screens, true ) ) {
+		if ( ! in_array( $screen_id, self::screens(), true ) ) {
 			return;
 		}
 
 		$order = self::resolve_order( $post_or_order );
-		if ( ! $order ) {
+		if ( ! self::applies( $order ) ) {
 			return;
 		}
 
-		if ( 'mrkv_novapay' !== $order->get_payment_method() ) {
+		add_meta_box( self::BOX_ID, 'NovaPay', [ __CLASS__, 'render' ], $screen_id, 'side', 'high' );
+		self::place_after_order_actions( $screen_id );
+		add_filter( 'get_user_option_meta-box-order_' . $screen_id, [ __CLASS__, 'place_in_saved_order' ] );
+
+		// Meta boxes are added before the admin header prints the styles, so this still lands in <head>.
+		wp_enqueue_style( 'mrkv-novapay-order', plugin_dir_url( MRKV_NOVAPAY_FILE ) . 'assets/css/morkva-novapay-order.css', array(), MRKV_NOVAPAY_VERSION );
+	}
+
+	/**
+	 * NovaPay logo at the right of the order header (WooCommerce 9.9+), for orders paid with NovaPay.
+	 *
+	 * @param WC_Order $order Order.
+	 */
+	public static function header_logo( $order ): void {
+		if ( ! self::applies( $order ) ) {
 			return;
 		}
 
-		add_meta_box(
-			'mrkv_novapay_order_meta',
-			__( 'morkva Payment Gateway for NovaPay', 'morkva-novapay' ),
-			[ __CLASS__, 'render' ],
-			$screen_id,
-			'side',
-			'default'
+		printf(
+			'<img class="mrkv-novapay-order-logo" src="%1$s" alt="NovaPay" title="%2$s" style="display:block;height:28px;width:auto;margin-left:auto;" />',
+			esc_url( plugin_dir_url( MRKV_NOVAPAY_FILE ) . 'assets/images/novapay-logo-white.svg' ),
+			esc_attr( $order->get_payment_method_title() )
 		);
+	}
+
+	/**
+	 * Payment details NovaPay sent for the order (postback or get-status): label => value, only
+	 * the filled ones, in display order.
+	 *
+	 * @param WC_Order $order Order.
+	 * @return array<string,string>
+	 */
+	public static function values( WC_Order $order ): array {
+		$statuses = [
+			'created'                    => __( 'Created', 'morkva-novapay' ),
+			'processing'                 => __( 'Processing', 'morkva-novapay' ),
+			'holded'                     => __( 'Funds held', 'morkva-novapay' ),
+			'hold_confirmed'             => __( 'Hold confirmed', 'morkva-novapay' ),
+			'processing_hold_completion' => __( 'Completing the hold', 'morkva-novapay' ),
+			'paid'                       => __( 'Paid', 'morkva-novapay' ),
+			'failed'                     => __( 'Failed', 'morkva-novapay' ),
+			'processing_void'            => __( 'Cancelling', 'morkva-novapay' ),
+			'voided'                     => __( 'Cancelled or refunded', 'morkva-novapay' ),
+			'expired'                    => __( 'Expired', 'morkva-novapay' ),
+		];
+		$paytypes = [
+			'card'       => __( 'Card', 'morkva-novapay' ),
+			'apple_pay'  => 'Apple Pay',
+			'google_pay' => 'Google Pay',
+			'wallet'     => __( 'NovaPay wallet', 'morkva-novapay' ),
+		];
+
+		$status  = (string) $order->get_meta( Mrkv_NP_Postback::META_LAST_STATUS );
+		$paytype = (string) $order->get_meta( Mrkv_NP_Postback::META_PAYTYPE );
+
+		$rows = [
+			__( 'NovaPay status', 'morkva-novapay' )    => $statuses[ $status ] ?? $status,
+			__( 'Paid with', 'morkva-novapay' )         => $paytypes[ $paytype ] ?? $paytype,
+			__( 'Card', 'morkva-novapay' )              => (string) $order->get_meta( Mrkv_NP_Postback::META_CARD_PAN ),
+			__( 'Card type', 'morkva-novapay' )         => (string) $order->get_meta( Mrkv_NP_Postback::META_CARD_TYPE ),
+			__( 'Issuer bank', 'morkva-novapay' )       => (string) $order->get_meta( Mrkv_NP_Postback::META_CARD_BANK ),
+			__( 'Card country', 'morkva-novapay' )      => (string) $order->get_meta( Mrkv_NP_Postback::META_CARD_COUNTRY ),
+			__( 'Approval code', 'morkva-novapay' )     => (string) $order->get_meta( Mrkv_NP_Postback::META_APPROVAL ),
+			'RRN'                                        => (string) $order->get_meta( Mrkv_NP_Postback::META_RRN ),
+			__( 'Terminal', 'morkva-novapay' )          => (string) $order->get_meta( Mrkv_NP_Postback::META_TERMINAL_NAME ),
+			__( 'Processing result', 'morkva-novapay' ) => (string) $order->get_meta( Mrkv_NP_Postback::META_PROCESSING_RESULT ),
+			__( 'Session ID', 'morkva-novapay' )        => (string) $order->get_meta( Mrkv_NP_Postback::META_SESSION_ID ),
+		];
+
+		return array_filter( $rows, 'strlen' );
 	}
 
 	public static function render( $post_or_order ): void {
 		$order = self::resolve_order( $post_or_order );
 		if ( ! $order ) {
-			echo '<p>' . esc_html__( 'Order not found.', 'morkva-novapay' ) . '</p>';
 			return;
 		}
 
-		$rows = [
-			__( 'Session ID', 'morkva-novapay' )         => $order->get_meta( Mrkv_NP_Postback::META_SESSION_ID ),
-			__( 'Status', 'morkva-novapay' )             => $order->get_meta( Mrkv_NP_Postback::META_LAST_STATUS ),
-			__( 'Payment type', 'morkva-novapay' )       => $order->get_meta( Mrkv_NP_Postback::META_PAYTYPE ),
-			__( 'Terminal', 'morkva-novapay' )           => $order->get_meta( Mrkv_NP_Postback::META_TERMINAL_NAME ),
-			__( 'Processing result', 'morkva-novapay' )  => $order->get_meta( Mrkv_NP_Postback::META_PROCESSING_RESULT ),
-			__( 'RRN', 'morkva-novapay' )                => $order->get_meta( Mrkv_NP_Postback::META_RRN ),
-			__( 'Approval', 'morkva-novapay' )           => $order->get_meta( Mrkv_NP_Postback::META_APPROVAL ),
-		];
+		$values = self::values( $order );
 
-		$card_rows = [
-			__( 'Card', 'morkva-novapay' )         => $order->get_meta( Mrkv_NP_Postback::META_CARD_PAN ),
-			__( 'Card type', 'morkva-novapay' )    => $order->get_meta( Mrkv_NP_Postback::META_CARD_TYPE ),
-			__( 'Issuer bank', 'morkva-novapay' )  => $order->get_meta( Mrkv_NP_Postback::META_CARD_BANK ),
-			__( 'Card country', 'morkva-novapay' ) => $order->get_meta( Mrkv_NP_Postback::META_CARD_COUNTRY ),
-		];
-
-		$has_any = (bool) array_filter( array_merge( $rows, $card_rows ), 'strlen' );
-		if ( ! $has_any ) {
-			echo '<p>' . esc_html__( 'No NovaPay data yet. Waiting for postback.', 'morkva-novapay' ) . '</p>';
+		// A session alone (the buyer has not paid yet) is no payment details.
+		if ( ! array_diff_key( $values, [ __( 'Session ID', 'morkva-novapay' ) => '' ] ) ) {
+			echo '<p>' . esc_html__( 'Payment details appear here once NovaPay confirms the payment.', 'morkva-novapay' ) . '</p>';
 			return;
 		}
 
-		echo '<table class="widefat striped" style="margin:0">';
-		self::render_rows( $rows );
-
-		$has_card = (bool) array_filter( $card_rows, 'strlen' );
-		if ( $has_card ) {
-			echo '<tr><td colspan="2" style="padding-top:10px"><strong>' . esc_html__( 'Card details', 'morkva-novapay' ) . '</strong></td></tr>';
-			self::render_rows( $card_rows );
+		echo '<table class="widefat striped mrkv-novapay-box__details"><tbody>';
+		foreach ( $values as $label => $value ) {
+			echo '<tr><th>' . esc_html( $label ) . '</th><td>' . esc_html( $value ) . '</td></tr>';
 		}
-		echo '</table>';
+		echo '</tbody></table>';
+
+		$receipt = (string) $order->get_meta( Mrkv_NP_Postback::META_RECEIPT_URL );
+		if ( '' !== $receipt ) {
+			echo '<p class="mrkv-novapay-box__receipt"><a href="' . esc_url( $receipt ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'NovaPay receipt (PDF)', 'morkva-novapay' ) . '</a></p>';
+		}
 	}
 
-	private static function render_rows( array $rows ): void {
-		foreach ( $rows as $label => $value ) {
-			$value = (string) $value;
-			if ( '' === $value ) {
-				continue;
-			}
-			printf(
-				'<tr><td style="width:45%%"><strong>%s</strong></td><td>%s</td></tr>',
-				esc_html( $label ),
-				esc_html( $value )
-			);
+	/**
+	 * Moves this box right after "Order actions" among the "high" side boxes of the screen.
+	 *
+	 * @param string $screen_id Order edit screen id.
+	 */
+	public static function place_after_order_actions( $screen_id ): void {
+		global $wp_meta_boxes;
+
+		$high = $wp_meta_boxes[ $screen_id ]['side']['high'] ?? null;
+		if ( ! is_array( $high ) || ! isset( $high[ self::BOX_ID ], $high['woocommerce-order-actions'] ) ) {
+			return;
 		}
+
+		$box = $high[ self::BOX_ID ];
+		unset( $high[ self::BOX_ID ] );
+
+		$sorted = [];
+		foreach ( $high as $id => $other ) {
+			$sorted[ $id ] = $other;
+			if ( 'woocommerce-order-actions' === $id ) {
+				$sorted[ self::BOX_ID ] = $box;
+			}
+		}
+
+		$wp_meta_boxes[ $screen_id ]['side']['high'] = $sorted; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+	}
+
+	/**
+	 * A saved box order (the admin dragged boxes) that does not know this box yet gets it right
+	 * under "Order actions". Nothing is written: once the admin moves the box, WordPress saves
+	 * that order and it is kept as it is.
+	 *
+	 * @param mixed $order Saved order: context => comma-separated box ids, or false.
+	 * @return mixed
+	 */
+	public static function place_in_saved_order( $order ) {
+		if ( ! is_array( $order ) ) {
+			return $order;
+		}
+
+		foreach ( $order as $ids ) {
+			if ( in_array( self::BOX_ID, explode( ',', (string) $ids ), true ) ) {
+				return $order;
+			}
+		}
+
+		$side = isset( $order['side'] ) && '' !== $order['side'] ? explode( ',', (string) $order['side'] ) : [];
+		$at   = array_search( 'woocommerce-order-actions', $side, true );
+
+		// "Order actions" is not in the saved side order: it stays "high", and so does this box after it.
+		if ( false === $at ) {
+			return $order;
+		}
+
+		array_splice( $side, $at + 1, 0, self::BOX_ID );
+		$order['side'] = implode( ',', $side );
+
+		return $order;
 	}
 
 	private static function screens(): array {
@@ -112,7 +221,8 @@ class Mrkv_NP_Order_Meta_Box {
 			return $post_or_order;
 		}
 		if ( $post_or_order instanceof WP_Post ) {
-			return wc_get_order( $post_or_order->ID );
+			$order = wc_get_order( $post_or_order->ID );
+			return $order instanceof WC_Order ? $order : null;
 		}
 		if ( is_numeric( $post_or_order ) ) {
 			$order = wc_get_order( (int) $post_or_order );
