@@ -101,6 +101,21 @@ td label[for="woocommerce_mrkv_novapay-prepay_hide_image"]{color: transparent;}
 	padding-left: 17px;
 }
 
+.mrkv-novapay-help {
+	max-width: 800px;
+	margin-top: 20px;
+	padding-top: 10px;
+	border-top: 1px solid #dcdcde;
+}
+
+.mrkv-novapay-help h3 {
+	margin: 1.2em 0 0.4em;
+}
+
+.mrkv-novapay-help code {
+	word-break: break-all;
+}
+
 @media (max-width: 768px) {
 	.mrkv-novapay-settings {
 		flex-direction: column;

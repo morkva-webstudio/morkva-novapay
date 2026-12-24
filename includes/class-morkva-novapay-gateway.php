@@ -33,12 +33,33 @@ class Mrkv_NovaPay_Gateway extends WC_Payment_Gateway {
 				<table class="form-table">
 					<?php $this->generate_settings_html(); ?>
 				</table>
+				<?php $this->help_box(); ?>
 			</div>
 
 			<?php MRKV_NOVAPAY_SIDEBAR::render(); ?>
 		</div>
 		<?php
 	}
+
+	/**
+	 * Under the settings: postback URL, test mode, log — what the shop may need to know or ask for.
+	 */
+	private function help_box() {
+		?>
+		<div class="mrkv-novapay-help">
+			<h3><?php esc_html_e( 'Postback URL', 'morkva-novapay' ); ?></h3>
+			<p><code class="mrkv-novapay-callback-url"><?php echo esc_html( Mrkv_NP_Postback::endpoint_url() ); ?></code></p>
+			<p class="description"><?php esc_html_e( 'The plugin sends this address with every payment (callback_url), and NovaPay reports payment results to it. If NovaPay asks for a callback address for your merchant, give them this one. It must stay reachable: not blocked by a firewall or a maintenance mode.', 'morkva-novapay' ); ?></p>
+
+			<h3><?php esc_html_e( 'Test mode', 'morkva-novapay' ); ?></h3>
+			<p class="description"><?php esc_html_e( 'With "Test mode" on, payments go to the NovaPay test environment (api-qecom.novapay.ua): no money is charged. NovaPay gives the test merchant ID, keys and cards in its API documentation, section "Testing data". Turn test mode off and enter the keys of your merchant before accepting real payments.', 'morkva-novapay' ); ?></p>
+
+			<h3><?php esc_html_e( 'Log', 'morkva-novapay' ); ?></h3>
+			<p class="description"><?php esc_html_e( 'Errors are always written to WooCommerce → Status → Logs, source "morkva-novapay". With "Debug log" on, every request to NovaPay and every postback are written there too. The private key is never written.', 'morkva-novapay' ); ?></p>
+		</div>
+		<?php
+	}
+
 
 	public function morkva_novapay_gateway_icon( $icon, $id ) {
 		if ( 'mrkv_novapay' !== $id ) {
@@ -230,15 +251,6 @@ class Mrkv_NovaPay_Gateway extends WC_Payment_Gateway {
 				'description'       => __( 'How long the customer waits on the NovaPay confirmation page before being redirected back to the order-received page. 0 = instant. Lower values give better analytics attribution (purchase event fires sooner).', 'morkva-novapay' ),
 				'default'           => '3',
 				'custom_attributes' => [ 'min' => '0', 'max' => '60', 'step' => '1' ],
-			],
-			'webhook_url' => [
-				'title'       => __( 'Postback URL', 'morkva-novapay' ),
-				'type'        => 'title',
-				'description' => sprintf(
-					/* translators: %s — postback endpoint URL */
-					__( 'Set this URL in your NovaPay merchant cabinet as the callback endpoint: <code>%s</code>', 'morkva-novapay' ),
-					esc_url( Mrkv_NP_Postback::endpoint_url() )
-				),
 			],
 			'title_logo' => [
 				'title'       => __( 'Logo Settings', 'morkva-novapay' ),
