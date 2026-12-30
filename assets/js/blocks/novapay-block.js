@@ -12,11 +12,11 @@
 
 	const Label = () => window.wp.element.createElement(
 		'span',
-		{ className: 'wc-block-components-payment-method-label' },
+		{ className: 'wc-block-components-payment-method-label', style: { display: 'inline-flex', alignItems: 'center', gap: '12px' } },
+		title,
 		settings.icon
 			? window.wp.element.createElement( 'img', { src: settings.icon, alt: 'NovaPay', className: 'mrkv-novapay-checkout-logo', style: logoStyle } )
-			: null,
-		settings.icon ? '  ' + title : title
+			: null
 	);
 
 	const Content = () => window.wp.element.createElement(
